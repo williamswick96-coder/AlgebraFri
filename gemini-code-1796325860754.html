@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Peter the Rock Academy — Algebra 2: Comprehensive Functions, Systems &amp; Word Problems</title>
+
+    <!-- Classic Editorial Serif Typography & Monospace for Math Input -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- KaTeX for Crisp Mathematical Typesetting + Auto-Render -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* =========================================================================
+           1. TUFTE INFORMATION DESIGN TOKENS & BASE TYPOGRAPHY
+           ========================================================================= */
+        :root {
+            --bg-paper: #fffff8;
+            --bg-paper-alt: #f9f7ee;
+            --bg-card: #fcfaf2;
+            --ink-primary: #111111;
+            --ink-secondary: #3f3f3c;
+            --ink-muted: #6c6b65;
+            --accent-crimson: #991b1b;
+            --accent-slate: #1e3a8a;
+            --accent-forest: #1f5132;
+            --accent-amber: #9a5b13;
+            --hairline: #dcdcd2;
+            --border-strong: #c9c0ad;
+            --font-serif: "EB Garamond", "ET Book", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+            --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 17px;
+            scroll-behavior: smooth;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-serif);
+            line-height: 1.65;
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            overflow-x: hidden;
+        }
+
+        /* =========================================================================
+           2. ASYMMETRIC TWO-COLUMN TUFTE GRID (58% MAIN / 4% GUTTER / 38% MARGIN)
+           ========================================================================= */
+        .tufte-wrapper {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 5rem 2rem;
+        }
+
+        .tufte-row {
+            display: grid;
+            grid-template-columns: 58% 38%;
+            column-gap: 4%;
+            align-items: start;
+        }
+
+        .main-col {
+            min-width: 0;
+        }
+
+        .margin-col {
+            min-width: 0;
+            font-size: 0.88rem;
+            line-height: 1.54;
+            color: var(--ink-secondary);
+        }
+
+        /* =========================================================================
+           3. INSTITUTIONAL HEADER & STUDENT IDENTIFICATION
+           ========================================================================= */
+        header.doc-header {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .institution-kicker {
+            font-size: 0.78rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--accent-slate);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        h1.doc-title {
+            font-weight: 500;
+            font-size: 2.2rem;
+            line-height: 1.18;
+            margin: 0 0 0.45rem 0;
+            color: var(--ink-primary);
+        }
+
+        .doc-subtitle {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--ink-secondary);
+            margin: 0 0 1.2rem 0;
+        }
+
+        .student-meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.75rem;
+            align-items: baseline;
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+            margin-bottom: 1.15rem;
+        }
+
+        .meta-field {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.45rem;
+        }
+
+        .meta-field label {
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .tufte-line-input {
+            font-family: var(--font-serif);
+            font-size: 0.96rem;
+            color: var(--ink-primary);
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #777770;
+            padding: 0.1rem 0.25rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .tufte-line-input:focus {
+            border-bottom: 1.5px solid var(--accent-crimson);
+        }
+
+        .tufte-line-input::placeholder {
+            color: #9e9d95;
+            font-style: italic;
+            font-size: 0.88rem;
+        }
+
+        /* Progress Bar */
+        .progress-block {
+            margin-top: 0.65rem;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .progress-count {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--accent-forest);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: var(--hairline);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-forest);
+            border-radius: 999px;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =========================================================================
+           4. REFERENCE DRAWER & ACTION BUTTONS
+           ========================================================================= */
+        .exposition-block {
+            margin-bottom: 2rem;
+            padding-bottom: 1.15rem;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .ref-toggle-link {
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--accent-slate);
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            text-decoration: underline;
+            text-decoration-color: var(--hairline);
+            text-underline-offset: 3px;
+        }
+
+        .ref-toggle-link:hover {
+            color: var(--accent-crimson);
+            text-decoration-color: var(--accent-crimson);
+        }
+
+        .reference-drawer {
+            display: none;
+            margin-top: 0.9rem;
+            padding: 1.1rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--hairline);
+            border-left: 3px solid var(--accent-slate);
+            border-radius: 4px;
+        }
+
+        .reference-drawer.open {
+            display: block;
+        }
+
+        .laws-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.65rem 1.15rem;
+        }
+
+        .law-item {
+            padding: 0.35rem 0;
+            border-bottom: 1px dotted var(--hairline);
+            font-size: 0.92rem;
+        }
+
+        .law-name {
+            display: block;
+            font-size: 0.78rem;
+            font-style: italic;
+            color: var(--ink-muted);
+        }
+
+        .laws-syntax-tip {
+            margin-top: 0.85rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.85rem;
+            color: var(--ink-secondary);
+        }
+
+        .laws-syntax-tip code {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            background: var(--bg-paper-alt);
+            border: 1px solid var(--hairline);
+            border-radius: 3px;
+            padding: 0.05rem 0.3rem;
+        }
+
+        /* =========================================================================
+           5. SECTIONS, CONSECUTIVELY NUMBERED PROBLEMS & INLINE HINTS
+           ========================================================================= */
+        .tufte-section {
+            margin-bottom: 2.75rem;
+        }
+
+        .section-header-row {
+            margin-bottom: 1.1rem;
+        }
+
+        .section-heading-box {
+            border-bottom: 1px solid var(--hairline);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-numeral {
+            font-size: 0.76rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--accent-crimson);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.1rem;
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin: 0 0 0.2rem 0;
+            color: var(--ink-primary);
+        }
+
+        .section-directions {
+            font-size: 0.96rem;
+            font-style: italic;
+            color: var(--ink-secondary);
+            margin: 0;
+        }
+
+        .section-margin-label {
+            align-self: end;
+            padding-bottom: 0.55rem;
+            font-size: 0.76rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+            border-bottom: 1px dotted var(--border-strong);
+        }
+
+        .problem-row {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid rgba(220, 220, 210, 0.7);
+        }
+
+        .problem-row:last-child {
+            border-bottom: none;
+        }
+
+        .problem-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .problem-prompt {
+            display: flex;
+            align-items: baseline;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .problem-num {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--accent-crimson);
+            min-width: 2.3rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .problem-row.is-completed .problem-num {
+            color: var(--accent-forest);
+        }
+
+        .problem-row.is-revealed .problem-num {
+            color: var(--accent-amber);
+        }
+
+        .problem-text {
+            font-size: 1.06rem;
+            color: var(--ink-primary);
+        }
+
+        .inline-hint-box {
+            margin-left: 2.95rem;
+            margin-bottom: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            border-left: 2px solid rgba(30, 58, 138, 0.35);
+            background-color: rgba(30, 58, 138, 0.03);
+            font-size: 0.89rem;
+            font-style: italic;
+            color: var(--ink-secondary);
+            line-height: 1.48;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .inline-hint-label {
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--accent-slate);
+            margin-right: 0.4rem;
+        }
+
+        .problem-status-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .status-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.12rem 0.5rem;
+            border-radius: 999px;
+            display: none;
+        }
+
+        .status-badge.solved {
+            display: inline-block;
+            background: rgba(31, 81, 50, 0.09);
+            color: var(--accent-forest);
+            border: 1px solid rgba(31, 81, 50, 0.3);
+        }
+
+        .status-badge.revealed {
+            display: inline-block;
+            background: rgba(154, 91, 19, 0.09);
+            color: var(--accent-amber);
+            border: 1px solid rgba(154, 91, 19, 0.3);
+        }
+
+        .problem-reset-btn {
+            display: none;
+            font-family: var(--font-serif);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            background: transparent;
+            border: none;
+            padding: 0.1rem 0.3rem;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .problem-reset-btn.visible {
+            display: inline-block;
+        }
+
+        .problem-reset-btn:hover {
+            color: var(--accent-crimson);
+        }
+
+        .paper-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .paper-check-label input[type="checkbox"] {
+            accent-color: var(--accent-forest);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .problem-row.is-completed .paper-check-label {
+            color: var(--accent-forest);
+            font-weight: 500;
+        }
+
+        /* Input & Multi-Field Controls */
+        .answer-controls {
+            display: flex;
+            align-items: stretch;
+            gap: 0.65rem;
+            margin-left: 2.95rem;
+            flex-wrap: wrap;
+        }
+
+        .math-input {
+            flex: 1;
+            min-width: 150px;
+            font-family: var(--font-mono);
+            font-size: 0.86rem;
+            padding: 0.42rem 0.65rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 4px;
+            background: #ffffff;
+            color: var(--ink-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .math-input::placeholder {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #9b9488;
+        }
+
+        .math-input:focus {
+            outline: none;
+            border-color: var(--accent-slate);
+        }
+
+        .problem-row.is-completed .math-input {
+            border-color: rgba(31, 81, 50, 0.45);
+            background: #fbfefb;
+        }
+
+        .tufte-action-btn {
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            color: var(--accent-crimson);
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            padding: 0.35rem 0.85rem;
+            cursor: pointer;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tufte-action-btn:hover:not(:disabled) {
+            border-color: var(--accent-crimson);
+            background-color: rgba(153, 27, 27, 0.04);
+        }
+
+        .tufte-action-btn:disabled {
+            color: var(--ink-muted);
+            border-color: var(--hairline);
+            cursor: default;
+        }
+
+        .tufte-celebrate-btn {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #1e3a8a;
+            background: rgba(30, 58, 138, 0.07);
+            border: 1px solid #1e3a8a;
+            padding: 0.42rem 0.95rem;
+            cursor: pointer;
+            border-radius: 4px;
+            letter-spacing: 0.01em;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .tufte-celebrate-btn:hover {
+            background: rgba(30, 58, 138, 0.15);
+        }
+
+        /* Symbol Helper Bar */
+        .symbol-bar {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.35rem;
+            margin-left: 2.95rem;
+            margin-top: 0.4rem;
+            padding: 0.35rem 0.5rem;
+            background: var(--bg-paper-alt);
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+        }
+
+        .symbol-bar.visible {
+            display: flex;
+        }
+
+        .symbol-bar-label {
+            font-size: 0.76rem;
+            font-style: italic;
+            color: var(--ink-muted);
+            margin-right: 0.2rem;
+        }
+
+        .sym-btn {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            padding: 0.18rem 0.48rem;
+            border-radius: 3px;
+            border: 1px solid var(--border-strong);
+            background: #ffffff;
+            color: var(--ink-primary);
+            cursor: pointer;
+        }
+
+        .sym-btn:hover {
+            border-color: var(--accent-slate);
+            color: var(--accent-slate);
+        }
+
+        /* Attempt Indicator Row */
+        .attempt-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 2.95rem;
+            margin-top: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .attempt-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+        }
+
+        .attempt-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-strong);
+            background: transparent;
+        }
+
+        .attempt-dot.used {
+            background: var(--accent-crimson);
+            border-color: var(--accent-crimson);
+        }
+
+        .attempt-dot.solved {
+            background: var(--accent-forest);
+            border-color: var(--accent-forest);
+        }
+
+        .feedback-msg {
+            margin-left: 2.95rem;
+            margin-top: 0.35rem;
+            font-size: 0.86rem;
+            min-height: 1.2em;
+        }
+
+        .feedback-msg.correct {
+            color: var(--accent-forest);
+            font-weight: 500;
+        }
+
+        .feedback-msg.incorrect {
+            color: var(--accent-crimson);
+        }
+
+        .feedback-msg.revealed {
+            color: var(--accent-amber);
+            font-weight: 500;
+        }
+
+        .solution-panel {
+            display: none;
+            margin-left: 2.95rem;
+            margin-top: 0.6rem;
+            padding: 0.75rem 0.95rem;
+            background: var(--bg-card);
+            border: 1px solid var(--hairline);
+            border-left: 3px solid var(--accent-amber);
+            border-radius: 4px;
+        }
+
+        .solution-panel.visible {
+            display: block;
+        }
+
+        .solution-panel-header {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-amber);
+            margin-bottom: 0.35rem;
+        }
+
+        .solution-steps {
+            font-size: 0.95rem;
+            color: var(--ink-secondary);
+            margin-bottom: 0.35rem;
+            overflow-x: auto;
+        }
+
+        .solution-final {
+            font-size: 1.02rem;
+            color: var(--ink-primary);
+            padding-top: 0.35rem;
+            border-top: 1px dotted var(--hairline);
+        }
+
+        /* Margin Sidenotes */
+        .sidenote-card {
+            margin-bottom: 0.9rem;
+            padding-left: 0.85rem;
+            border-left: 1px solid var(--hairline);
+        }
+
+        .sidenote-title {
+            font-style: italic;
+            color: var(--ink-primary);
+        }
+
+        .margin-note {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--ink-secondary);
+            padding: 0.3rem 0 0.3rem 0.85rem;
+            border-left: 2px solid var(--hairline);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .problem-row:hover .margin-note,
+        .problem-row:focus-within .margin-note {
+            border-left-color: var(--accent-slate);
+            color: var(--ink-primary);
+        }
+
+        .sidenote-marker {
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent-slate);
+            margin-right: 0.35rem;
+        }
+
+        @media (max-width: 900px) {
+            .tufte-wrapper {
+                padding: 1.6rem 1.15rem 3.5rem;
+            }
+            .tufte-row {
+                display: block;
+            }
+            .section-margin-label {
+                display: none;
+            }
+            .inline-hint-box,
+            .answer-controls,
+            .symbol-bar,
+            .attempt-row,
+            .solution-panel,
+            .feedback-msg {
+                margin-left: 0;
+            }
+            .margin-note {
+                margin-top: 0.55rem;
+                background: var(--bg-card);
+                padding: 0.6rem 0.8rem;
+                border-radius: 4px;
+                border-left: 3px solid var(--accent-slate);
+            }
+            .form-card-module {
+                padding: 16px;
+            }
+            iframe {
+                height: 420px;
+            }
+        }
+
+        /* =========================================================================
+           6. INLINE GRADE VERIFICATION RECORD & GOOGLE FORM CARD
+           ========================================================================= */
+        .grade-record-section {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .grade-record-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .grade-record-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .token-output-panel {
+            margin-top: 1rem;
+            padding: 1.15rem 1.25rem;
+            border: 1px solid var(--hairline);
+            background-color: rgba(220, 220, 210, 0.16);
+            border-radius: 4px;
+        }
+
+        .token-summary-line {
+            font-size: 0.94rem;
+            margin-bottom: 0.65rem;
+            color: var(--ink-primary);
+        }
+
+        .token-code-box {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            line-height: 1.45;
+            color: var(--ink-primary);
+            background: var(--bg-paper);
+            border: 1px solid var(--hairline);
+            padding: 0.65rem 0.8rem;
+            word-break: break-all;
+            user-select: all;
+            margin-bottom: 0.75rem;
+            border-radius: 3px;
+        }
+
+        .copy-confirmation {
+            font-style: italic;
+            font-size: 0.84rem;
+            color: var(--accent-forest);
+            margin-left: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .copy-confirmation.show {
+            opacity: 1;
+        }
+
+        .form-submission-wrapper {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--hairline);
+        }
+
+        .form-card-module {
+            background: #fdfdfd;
+            border: 1px solid var(--hairline);
+            border-radius: 4px;
+            padding: 26px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-header {
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            margin: 0 0 4px 0;
+            color: var(--ink-primary);
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .card-subtitle {
+            font-family: var(--font-serif);
+            font-style: italic;
+            margin: 0;
+            color: var(--ink-secondary);
+            font-size: 0.95rem;
+        }
+
+        .iframe-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 2px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 375px;
+            border: none;
+            display: block;
+            background: transparent;
+        }
+
+        .tufte-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .text-link-btn {
+            background: none;
+            border: none;
+            font-family: var(--font-serif);
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .text-link-btn:hover {
+            color: var(--accent-crimson);
+        }
+
+        /* =========================================================================
+           7. CELEBRATION MODAL (COORDINATE CONSTELLATION & HARMONIC CHIMES)
+           ========================================================================= */
+        .celebrate-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 65%, #060b16 100%);
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .celebrate-modal.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        #celebrate-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .celebrate-hud-header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem 1.25rem 0.75rem;
+            pointer-events: none;
+        }
+
+        .celebrate-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #fbbf24;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(251, 191, 36, 0.6);
+            padding: 0.3rem 1.05rem;
+            border-radius: 999px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+            margin-bottom: 0.55rem;
+        }
+
+        .celebrate-title {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 4.1vw, 2.95rem);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #fffff8;
+            text-shadow: 0 4px 24px rgba(56, 189, 248, 0.45);
+        }
+
+        .celebrate-subtitle {
+            margin: 0.45rem auto 0;
+            max-width: 660px;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            padding: 0.38rem 1.1rem;
+            border-radius: 999px;
+        }
+
+        .celebrate-telemetry-bar {
+            position: relative;
+            z-index: 10;
+            margin: auto auto 1rem auto;
+            padding: 0.65rem 1.45rem;
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            border-radius: 6px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: #fef3c7;
+            pointer-events: none;
+        }
+
+        .celebrate-controls {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem 1.4rem;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .celebrate-ctrl-btn {
+            font-family: var(--font-serif);
+            font-size: 0.94rem;
+            font-weight: 500;
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: rgba(30, 41, 59, 0.88);
+            color: #f8fafc;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+        }
+
+        .celebrate-ctrl-btn:hover {
+            background: rgba(51, 65, 85, 0.95);
+            border-color: #fbbf24;
+            transform: translateY(-1px);
+        }
+
+        .celebrate-ctrl-btn.primary {
+            background: linear-gradient(135deg, #d97706, #b45309);
+            color: #fffff8;
+            border-color: #fbbf24;
+            font-weight: 600;
+        }
+
+        .celebrate-ctrl-btn.primary:hover {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+    </style>
+</head>
+<body>
+
+<div class="tufte-wrapper">
+
+    <!-- ======================================================================
+         INSTITUTIONAL HEADER & STUDENT IDENTIFICATION
+         ====================================================================== -->
+    <header class="doc-header tufte-row">
+        <div class="main-col">
+            <div class="institution-kicker">Saint Peter the Rock Academy &mdash; Mathematics Department</div>
+            <h1 class="doc-title">Algebra 2 &middot; Functions, Systems, Radicals &amp; Word Problems</h1>
+            <p class="doc-subtitle">14-Problem Practice Set: Paired exercises in perpendicular lines, composition, inverses, transformations, linear systems, rational exponents/radicals, and challenging word problems.</p>
+
+            <div class="student-meta-bar">
+                <div class="meta-field">
+                    <label for="student-first-name">First Name:</label>
+                    <input type="text" id="student-first-name" class="tufte-line-input" placeholder="First name" autocomplete="given-name">
+                </div>
+                <div class="meta-field">
+                    <label for="student-last-name">Last Name:</label>
+                    <input type="text" id="student-last-name" class="tufte-line-input" placeholder="Last name" autocomplete="family-name">
+                </div>
+            </div>
+
+            <div class="progress-block" aria-live="polite">
+                <div class="progress-meta">
+                    <span>Homework Progress</span>
+                    <span class="progress-count" id="progress-label">0 / 14 Completed</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" id="progress-bar-role">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <aside class="margin-col">
+            <div class="sidenote-card">
+                <span class="sidenote-title">How This Works.</span> Solve all 14 consecutively numbered problems across the seven topic sections. In every pair, the first problem includes a guided inline hint while the second problem tests independent mastery without a hint. All work and your grade token auto-save locally.
+            </div>
+            <div class="sidenote-card" style="background-color: rgba(220, 220, 210, 0.16); padding: 0.65rem 0.85rem;">
+                <span class="sidenote-title">Auto-Save Status.</span> <span id="save-status-text" style="font-size: 0.82rem; color: var(--ink-muted);">All changes saved locally.</span>
+            </div>
+        </aside>
+    </header>
+
+    <!-- ======================================================================
+         COLLAPSIBLE ALGEBRA 2 REFERENCE DRAWER
+         ====================================================================== -->
+    <section class="exposition-block tufte-row" aria-label="Reference Formulas">
+        <div class="main-col">
+            <button type="button" class="ref-toggle-link" id="toggle-laws-btn" aria-expanded="false" aria-controls="laws-card">
+                &#9656; Quick Review: Point-Slope, Composition, Inverses, Transformations &amp; Radicals
+            </button>
+
+            <div class="reference-drawer" id="laws-card">
+                <div class="laws-grid" id="laws-grid"></div>
+                <div class="laws-syntax-tip">
+                    <strong>Typing expressions:</strong> Use <code>^</code> for powers (e.g., <code>x^(5/6)</code>), <code>/</code> for fractions, <code>sqrt(...)</code> for square roots, <code>cbrt(...)</code> for cube roots, and <code>(x, y)</code> for ordered pairs.
+                </div>
+            </div>
+        </div>
+
+        <aside class="margin-col">
+            <div class="sidenote-card">
+                <span class="sidenote-title">Perpendicular Slopes.</span> Two nonvertical lines are perpendicular if and only if $m_1 \cdot m_2 = -1$ (negative reciprocals).
+            </div>
+        </aside>
+    </section>
+
+    <!-- ======================================================================
+         MAIN HOMEWORK EXERCISES CONTAINER (CONSECUTIVELY NUMBERED 1–14)
+         ====================================================================== -->
+    <main id="homework-container" aria-label="Homework Exercises"></main>
+
+    <!-- ======================================================================
+         INLINE GRADE VERIFICATION RECORD & CELEBRATION
+         ====================================================================== -->
+    <section class="grade-record-section tufte-row" id="sec-grade-record">
+        <div class="main-col">
+            <div class="grade-record-header">
+                <h2 class="grade-record-title">Assignment Summary &amp; Grade Token</h2>
+                <button type="button" class="tufte-celebrate-btn" id="open-celebrate-btn">
+                    &#10024; Launch Celebration
+                </button>
+            </div>
+            <p style="font-size: 0.94rem; color: var(--ink-secondary); margin-top: 0;">
+                Your grade token updates automatically as you complete problems using the name entered at the top of the worksheet. Copy this token and paste it into the Google Form below to submit your assignment.
+            </p>
+
+            <div class="token-output-panel" id="grade-token-panel">
+                <div class="token-summary-line" id="token-summary-text"></div>
+                <div class="token-code-box" id="token-string-box">MATH-GRADE::...</div>
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem;">
+                    <button type="button" class="tufte-action-btn" id="copy-token-btn">Copy Grade Token</button>
+                    <button type="button" class="tufte-celebrate-btn" id="open-celebrate-btn-2">&#10024; Celebration Display</button>
+                    <button type="button" class="ref-toggle-link" id="refresh-token-btn">Refresh Grade Token</button>
+                    <span class="copy-confirmation" id="copy-confirm-msg">Copied to clipboard!</span>
+                </div>
+            </div>
+        </div>
+
+        <aside class="margin-col">
+            <div class="sidenote-card">
+                <span class="sidenote-title">How to Turn In.</span> Copy the entire <code>MATH-GRADE::...</code> code and paste it into the Homework Grade Token Submission form below.
+            </div>
+        </aside>
+    </section>
+
+    <!-- ======================================================================
+         INTEGRATED GOOGLE FORM SUBMISSION CARD
+         ====================================================================== -->
+    <div class="form-submission-wrapper">
+        <div class="form-card-module">
+            <div class="card-header">
+                <h3 class="card-title">Homework Grade Token Submission</h3>
+                <p class="card-subtitle">Enter your generated grade token below to log your assignment credit.</p>
+            </div>
+
+            <div class="iframe-container">
+                <iframe
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSc0W7fmAdq4aqdj7EnpHUwUtPaEytTZEi2zrik5QBsSMHIIvw/viewform?embedded=true"
+                    width="640"
+                    height="375"
+                    frameborder="0"
+                    marginheight="0"
+                    marginwidth="0"
+                    title="Homework Grade Token Form">
+                    Loading…
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         TUFTE FOOTER
+         ====================================================================== -->
+    <footer class="tufte-footer">
+        <div>
+            <span>Saint Peter the Rock Academy &middot; Algebra 2 Practice (14 Problems)</span>
+        </div>
+        <div>
+            <button type="button" class="text-link-btn" id="reset-progress-btn">Reset all progress</button>
+            <span id="reset-confirm-inline" style="display:none; font-size:0.84rem; color: var(--accent-crimson); margin-left: 0.5rem;">
+                Clear all 14 questions?
+                <button type="button" class="text-link-btn" id="confirm-reset-yes" style="color:var(--accent-crimson); font-weight:600; margin:0 0.35rem;">Yes, clear</button>
+                <button type="button" class="text-link-btn" id="confirm-reset-no">Cancel</button>
+            </span>
+        </div>
+    </footer>
+</div>
+
+<!-- =========================================================================
+     CELEBRATION MODAL (CURVE & POLYGON HARMONIC CONSTELLATION)
+     ========================================================================= -->
+<div class="celebrate-modal" id="celebrate-modal" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
+    <canvas id="celebrate-canvas"></canvas>
+
+    <div class="celebrate-hud-header">
+        <div class="celebrate-badge" id="celebrate-badge">ALGEBRA 2 // 14-PROBLEM SET</div>
+        <h2 class="celebrate-title" id="celebrate-title">Algebraic Curves &amp; Symmetry Celebration</h2>
+        <p class="celebrate-subtitle" id="celebrate-subtitle">
+            Orthogonal trajectories, inverse reflections across $y = x$, and harmonic curves illuminate the coordinate plane. Click anywhere to launch a burst of stars!
+        </p>
+    </div>
+
+    <div class="celebrate-telemetry-bar" id="celebrate-telemetry-text">
+        VERIFIED PROGRESS: 0 / 14 PROBLEMS (0%)
+    </div>
+
+    <div class="celebrate-controls">
+        <button type="button" class="celebrate-ctrl-btn primary" id="celebrate-burst-btn">
+            &#10024; Launch Starburst
+        </button>
+
+        <button type="button" class="celebrate-ctrl-btn" id="celebrate-audio-btn" aria-pressed="false">
+            <span id="celebrate-audio-label">&#9835; Enable Harmonic Chimes</span>
+        </button>
+
+        <button type="button" class="celebrate-ctrl-btn" id="return-homework-btn">
+            &larr; Return to Homework
+        </button>
+    </div>
+</div>
+
+<!-- =========================================================================
+     APPLICATION LOGIC: KATEX AUTO-RENDER, SAFE MATH PARSER & GRADE TOKEN
+     ========================================================================= -->
+<script>
+    (function () {
+        "use strict";
+
+        const ASSIGNMENT_TITLE = "Algebra 2 - Paired Topics & Word Problems (14 Problems)";
+        const STORAGE_KEY = "spr_alg2_14prob_paired_v2";
+        const moduleStartTime = Date.now();
+        const MAX_ATTEMPTS = 3;
+
+        /* ---------------------------------------------------------------------
+           1. REFERENCE FORMULAS (ABSTRACT NOTATION ONLY)
+           --------------------------------------------------------------------- */
+        const LAWS_DATA = [
+            { name: "Point-Slope Form", tex: "y - y_1 = m(x - x_1),\\quad m_{\\perp} = -\\frac{1}{m}", fallback: "y - y1 = m(x - x1), m_perp = -1/m" },
+            { name: "Function Composition", tex: "(f \\circ g)(x) = f(g(x))", fallback: "(f o g)(x) = f(g(x))" },
+            { name: "Inverse Function Rule", tex: "y = f(x) \\xrightarrow{x \\leftrightarrow y} x = f(y) \\implies y = f^{-1}(x)", fallback: "Swap x and y, solve for y = f^-1(x)" },
+            { name: "Function Transformations", tex: "g(x) = a\\,f(x - h) + k", fallback: "g(x) = a*f(x - h) + k" },
+            { name: "Rational Exponents & Radicals", tex: "a^{m/n} = \\sqrt[n]{a^m},\\quad a^m \\cdot a^n = a^{m+n}", fallback: "a^(m/n) = nth root of a^m" }
+        ];
+
+        /* ---------------------------------------------------------------------
+           2. 14 PROBLEMS: 6 PAIRED SECTIONS + 2 CHALLENGING WORD PROBLEMS
+              (1st problem in each pair has a hint; 2nd problem has NO hint)
+           --------------------------------------------------------------------- */
+        const SECTIONS = [
+            {
+                id: "sec-1",
+                numeral: "Section A · Linear Equations: Point-Slope & Perpendicular Lines (Problems 1–2)",
+                title: "Writing Equations of Perpendicular Lines",
+                directions: "Use point-slope form to find the equation of each perpendicular line, then solve for y in slope-intercept form.",
+                problems: [
+                    {
+                        id: "p1",
+                        tokenLabel: "Q1",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Write the slope-intercept equation ($y = mx + b$) of the line passing through $(6, -2)$ that is perpendicular to $y = 3x + 4$." }
+                        ],
+                        inlineHintParts: [
+                            { text: "Find the negative reciprocal of the given slope $3$, substitute that perpendicular slope and the point $(6, -2)$ into $y - y_1 = m(x - x_1)$, and solve for $y$." }
+                        ],
+                        marginNote: "You may type your answer either with or without the leading 'y = ', for example -x/3 or -(1/3)x.",
+                        solutionStepsTex: "$$m_{\\perp} = -\\frac{1}{3};\\quad y - (-2) = -\\frac{1}{3}(x - 6) \\implies y + 2 = -\\frac{1}{3}x + 2 \\implies y = -\\frac{1}{3}x$$",
+                        solutionFinalTex: "$y = -\\frac{1}{3}x$",
+                        vars: ["x"],
+                        evalTarget: (v) => -v.x / 3
+                    },
+                    {
+                        id: "p2",
+                        tokenLabel: "Q2",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Write the slope-intercept equation ($y = mx + b$) of the line passing through $(-4, 5)$ that is perpendicular to $2x - 5y = 10$." }
+                        ],
+                        solutionStepsTex: "$$2x - 5y = 10 \\implies y = \\frac{2}{5}x - 2 \\implies m_{\\perp} = -\\frac{5}{2};\\quad y - 5 = -\\frac{5}{2}(x + 4) \\implies y = -\\frac{5}{2}x - 5$$",
+                        solutionFinalTex: "$y = -\\frac{5}{2}x - 5$",
+                        vars: ["x"],
+                        evalTarget: (v) => -2.5 * v.x - 5
+                    }
+                ]
+            },
+            {
+                id: "sec-2",
+                numeral: "Section B · Composite Functions (Problems 3–4)",
+                title: "Forming and Evaluating Composite Functions",
+                directions: "Use the given functions to find the composite rule or evaluate the composition.",
+                problems: [
+                    {
+                        id: "p3",
+                        tokenLabel: "Q3",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Let $f(x) = 2x - 5$ and $g(x) = x^2 + 3x$. Find $(f \\circ g)(x)$ in simplified polynomial form." }
+                        ],
+                        inlineHintParts: [
+                            { text: "Substitute the entire expression $g(x)$ into $f$ wherever $x$ appears: compute $f(g(x)) = 2(x^2 + 3x) - 5$ and distribute." }
+                        ],
+                        marginNote: "Remember that $(f \\circ g)(x)$ applies $g$ first and then feeds that output into $f$.",
+                        solutionStepsTex: "$$(f \\circ g)(x) = f(x^2 + 3x) = 2(x^2 + 3x) - 5 = 2x^2 + 6x - 5$$",
+                        solutionFinalTex: "$2x^2 + 6x - 5$",
+                        vars: ["x"],
+                        evalTarget: (v) => 2 * v.x * v.x + 6 * v.x - 5
+                    },
+                    {
+                        id: "p4",
+                        tokenLabel: "Q4",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Let $f(x) = 4 - x^2$ and $g(x) = 3x - 1$. Evaluate $(g \\circ f)(-2)$." }
+                        ],
+                        solutionStepsTex: "$$f(-2) = 4 - (-2)^2 = 4 - 4 = 0;\\quad g(0) = 3(0) - 1 = -1$$",
+                        solutionFinalTex: "$-1$",
+                        vars: [],
+                        evalTarget: () => -1
+                    }
+                ]
+            },
+            {
+                id: "sec-3",
+                numeral: "Section C · Inverse Functions (Problems 5–6)",
+                title: "Finding Equations for Inverse Functions",
+                directions: "Find an equation for the inverse function $f^{-1}(x)$ for each one-to-one function.",
+                problems: [
+                    {
+                        id: "p5",
+                        tokenLabel: "Q5",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Find the inverse $f^{-1}(x)$ of $f(x) = \\frac{2x - 7}{3}$." }
+                        ],
+                        inlineHintParts: [
+                            { text: "Replace $f(x)$ with $y$, swap $x$ and $y$ to get $x = \\frac{2y - 7}{3}$, multiply both sides by $3$, and solve for $y$." }
+                        ],
+                        marginNote: "Enclose multi-term numerators in parentheses when typing, such as (3x + 7)/2.",
+                        solutionStepsTex: "$$x = \\frac{2y - 7}{3} \\implies 3x = 2y - 7 \\implies y = \\frac{3x + 7}{2}$$",
+                        solutionFinalTex: "$f^{-1}(x) = \\frac{3x + 7}{2}$",
+                        vars: ["x"],
+                        evalTarget: (v) => (3 * v.x + 7) / 2
+                    },
+                    {
+                        id: "p6",
+                        tokenLabel: "Q6",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Find the inverse $f^{-1}(x)$ of $f(x) = (x + 4)^3 - 1$." }
+                        ],
+                        solutionStepsTex: "$$x = (y + 4)^3 - 1 \\implies x + 1 = (y + 4)^3 \\implies \\sqrt[3]{x + 1} = y + 4 \\implies y = \\sqrt[3]{x + 1} - 4$$",
+                        solutionFinalTex: "$f^{-1}(x) = \\sqrt[3]{x + 1} - 4$",
+                        vars: ["x"],
+                        evalTarget: (v) => Math.cbrt(v.x + 1) - 4
+                    }
+                ]
+            },
+            {
+                id: "sec-4",
+                numeral: "Section D · Function Transformations (Problems 7–8)",
+                title: "Writing Equations of Transformed Functions",
+                directions: "Write the algebraic rule $g(x)$ resulting from each sequence of transformations.",
+                problems: [
+                    {
+                        id: "p7",
+                        tokenLabel: "Q7",
+                        type: "expr",
+                        promptParts: [
+                            { text: "The graph of $f(x) = x^2$ is reflected across the $x$-axis, shifted $3$ units right, and shifted $5$ units up to form $g(x)$. Write the equation for $g(x)$." }
+                        ],
+                        inlineHintParts: [
+                            { text: "Use vertex form $g(x) = a(x - h)^2 + k$: a reflection across the $x$-axis makes $a = -1$, a shift right by $3$ sets $h = 3$, and a shift up by $5$ sets $k = 5$." }
+                        ],
+                        marginNote: "Both vertex form -(x - 3)^2 + 5 and expanded form -x^2 + 6x - 4 are accepted.",
+                        solutionStepsTex: "$$g(x) = -(x - 3)^2 + 5$$",
+                        solutionFinalTex: "$g(x) = -(x - 3)^2 + 5$",
+                        vars: ["x"],
+                        evalTarget: (v) => -Math.pow(v.x - 3, 2) + 5
+                    },
+                    {
+                        id: "p8",
+                        tokenLabel: "Q8",
+                        type: "expr",
+                        promptParts: [
+                            { text: "The graph of $f(x) = |x|$ is vertically stretched by a factor of $2$, shifted $4$ units left, and shifted $1$ unit down to form $g(x)$. Write the equation for $g(x)$." }
+                        ],
+                        solutionStepsTex: "$$g(x) = 2|x + 4| - 1$$",
+                        solutionFinalTex: "$g(x) = 2|x + 4| - 1$",
+                        vars: ["x"],
+                        evalTarget: (v) => 2 * Math.abs(v.x + 4) - 1
+                    }
+                ]
+            },
+            {
+                id: "sec-5",
+                numeral: "Section E · Systems of Linear Equations (Problems 9–10)",
+                title: "Solving Two-Variable Linear Systems",
+                directions: "Solve each system of equations by substitution or elimination and enter the solution as an ordered pair $(x, y)$.",
+                problems: [
+                    {
+                        id: "p9",
+                        tokenLabel: "Q9",
+                        type: "point",
+                        promptParts: [
+                            { text: "Solve the system of equations: $\\begin{cases} 3x + 2y = 16 \\\\ y = 2x - 6 \\end{cases}$" }
+                        ],
+                        inlineHintParts: [
+                            { text: "Substitute $2x - 6$ for $y$ in the first equation $3x + 2(2x - 6) = 16$, solve for $x$, and then substitute back to find $y$." }
+                        ],
+                        marginNote: "Enter your solution as an ordered pair with parentheses and a comma, such as (x, y).",
+                        solutionStepsTex: "$$3x + 2(2x - 6) = 16 \\implies 7x - 12 = 16 \\implies 7x = 28 \\implies x = 4,\\; y = 2(4) - 6 = 2$$",
+                        solutionFinalTex: "$(4, 2)$",
+                        evalX: () => 4,
+                        evalY: () => 2
+                    },
+                    {
+                        id: "p10",
+                        tokenLabel: "Q10",
+                        type: "point",
+                        promptParts: [
+                            { text: "Solve the system of equations: $\\begin{cases} 4x - 3y = 11 \\\\ 2x + 5y = -1 \\end{cases}$" }
+                        ],
+                        solutionStepsTex: "$$(4x - 3y) - 2(2x + 5y) = 11 - 2(-1) \\implies -13y = 13 \\implies y = -1,\\; 4x - 3(-1) = 11 \\implies x = 2$$",
+                        solutionFinalTex: "$(2, -1)$",
+                        evalX: () => 2,
+                        evalY: () => -1
+                    }
+                ]
+            },
+            {
+                id: "sec-6",
+                numeral: "Section F · Rational Exponents & Radicals (Problems 11–12)",
+                title: "Simplifying Rational Exponents and Radical Expressions",
+                directions: "Simplify each expression completely. Assume all variables represent positive real numbers.",
+                problems: [
+                    {
+                        id: "p11",
+                        tokenLabel: "Q11",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Simplify using positive rational exponents: $\\left(16x^{3/2} y^{-1/2}\\right)^{1/2} \\cdot x^{1/4}$" }
+                        ],
+                        inlineHintParts: [
+                            { text: "First raise each factor inside the parentheses to the $\\frac{1}{2}$ power (multiplying exponents), then add the exponents on $x$ and move any negative exponent to the denominator." }
+                        ],
+                        marginNote: "Evaluate $16^{1/2}$ as $\\sqrt{16}$, and combine $x^{3/4} \\cdot x^{1/4}$ into a single power of $x$.",
+                        solutionStepsTex: "$$16^{1/2} x^{(3/2)(1/2)} y^{(-1/2)(1/2)} x^{1/4} = 4 x^{3/4} y^{-1/4} x^{1/4} = \\frac{4x}{y^{1/4}}$$",
+                        solutionFinalTex: "$\\frac{4x}{y^{1/4}}$",
+                        vars: ["x", "y"],
+                        evalTarget: (v) => (4 * v.x) / Math.pow(v.y, 0.25),
+                        formCheck: (raw) => checkSimplifiedMonomial(raw, ["x", "y"])
+                    },
+                    {
+                        id: "p12",
+                        tokenLabel: "Q12",
+                        type: "expr",
+                        promptParts: [
+                            { text: "Simplify the radical expression completely: $\\sqrt{75x^5 y^2} - x\\sqrt{12x^3 y^2}$" }
+                        ],
+                        solutionStepsTex: "$$\\sqrt{25x^4 y^2 \\cdot 3x} - x\\sqrt{4x^2 y^2 \\cdot 3x} = 5x^2 y\\sqrt{3x} - 2x^2 y\\sqrt{3x} = 3x^2 y\\sqrt{3x}$$",
+                        solutionFinalTex: "$3x^2 y\\sqrt{3x}$",
+                        vars: ["x", "y"],
+                        evalTarget: (v) => 3 * v.x * v.x * v.y * Math.sqrt(3 * v.x),
+                        formCheck: (raw) => {
+                            const s = raw.replace(/\s+/g, "");
+                            return !/75|12/.test(s);
+                        }
+                    }
+                ]
+            },
+            {
+                id: "sec-7",
+                numeral: "Section G · Challenging Word Problems (Problems 13–14)",
+                title: "Logical Reasoning & Modeling Word Problems",
+                directions: "Read each problem carefully, model the situation mathematically, and enter the exact numerical answer.",
+                problems: [
+                    {
+                        id: "p13",
+                        tokenLabel: "Q13",
+                        type: "expr",
+                        promptParts: [
+                            { text: "A calculator has a reciprocal key that replaces the number currently displayed with its reciprocal. For example, if the display shows $4$ and the key is pressed, the display becomes $0.25$. If $32$ is currently displayed, what is the smallest positive number of times you can press the reciprocal key so that the display again reads $32$?" }
+                        ],
+                        inlineHintParts: [
+                            { text: "Track the display step by step: pressing the reciprocal key once replaces $x$ with $\\frac{1}{x}$. What happens when you take the reciprocal of $\\frac{1}{x}$ on the second press?" }
+                        ],
+                        marginNote: "Notice that the reciprocal operation $f(x) = \\frac{1}{x}$ is its own inverse: $f(f(x)) = x$.",
+                        solutionStepsTex: "$$\\text{Press 1: } 32 \\to \\frac{1}{32};\\quad \\text{Press 2: } \\frac{1}{32} \\to \\frac{1}{1/32} = 32$$",
+                        solutionFinalTex: "$2$ times",
+                        vars: [],
+                        evalTarget: () => 2
+                    },
+                    {
+                        id: "p14",
+                        tokenLabel: "Q14",
+                        type: "expr",
+                        promptParts: [
+                            { text: "A group of children riding on bicycles and tricycles rode past Billy Bob’s house. Billy Bob counted $7$ children and $19$ wheels. How many tricycles were there?" }
+                        ],
+                        solutionStepsTex: "$$\\begin{cases} b + t = 7 \\\\ 2b + 3t = 19 \\end{cases} \\implies (2b + 3t) - 2(b + t) = 19 - 14 \\implies t = 5$$",
+                        solutionFinalTex: "$5$ tricycles",
+                        vars: [],
+                        evalTarget: () => 5
+                    }
+                ]
+            }
+        ];
+
+        const ALL_PROBLEMS = SECTIONS.flatMap((s) => s.problems);
+        const TOTAL_PROBLEMS = ALL_PROBLEMS.length; // 14
+
+        /* ---------------------------------------------------------------------
+           3. SAFE RECURSIVE-DESCENT MATH PARSER & VALIDATORS
+           --------------------------------------------------------------------- */
+        function checkSimplifiedMonomial(raw, vars) {
+            const s = raw.replace(/\s+/g, "");
+            if (/\^\s*-|\^\s*\(\s*-/.test(s)) return false;
+            if (/\)\s*\^/.test(s)) return false;
+            const lower = s.toLowerCase().replace(/sqrt|cbrt|abs/g, "");
+            for (const v of vars) {
+                const matches = lower.match(new RegExp(v, "g"));
+                if (matches && matches.length > 1) return false;
+            }
+            return true;
+        }
+
+        function preprocessAbsBars(str) {
+            let s = str;
+            while (/\|([^|]+)\|/.test(s)) {
+                s = s.replace(/\|([^|]+)\|/g, "abs($1)");
+            }
+            return s;
+        }
+
+        function tokenizeMath(input) {
+            const cleaned = preprocessAbsBars(input)
+                .replace(/×|·/g, "*")
+                .replace(/÷/g, "/")
+                .replace(/−|–/g, "-")
+                .replace(/\s+/g, "");
+
+            const tokens = [];
+            let i = 0;
+            while (i < cleaned.length) {
+                const ch = cleaned[i];
+                if (/[0-9.]/.test(ch)) {
+                    let num = "";
+                    while (i < cleaned.length && /[0-9.]/.test(cleaned[i])) {
+                        num += cleaned[i++];
+                    }
+                    if ((num.match(/\./g) || []).length > 1) throw new Error("Invalid number");
+                    tokens.push({ type: "NUM", value: parseFloat(num) });
+                } else if (/[a-zA-Z]/.test(ch)) {
+                    const rest = cleaned.slice(i).toLowerCase();
+                    if (rest.startsWith("sqrt")) {
+                        tokens.push({ type: "FUNC", value: "sqrt" });
+                        i += 4;
+                    } else if (rest.startsWith("cbrt")) {
+                        tokens.push({ type: "FUNC", value: "cbrt" });
+                        i += 4;
+                    } else if (rest.startsWith("abs")) {
+                        tokens.push({ type: "FUNC", value: "abs" });
+                        i += 3;
+                    } else {
+                        tokens.push({ type: "VAR", value: ch.toLowerCase() });
+                        i++;
+                    }
+                } else if ("+-*/^()".includes(ch)) {
+                    tokens.push({ type: "OP", value: ch });
+                    i++;
+                } else {
+                    throw new Error("Unexpected symbol");
+                }
+            }
+
+            const expanded = [];
+            for (let j = 0; j < tokens.length; j++) {
+                const cur = tokens[j];
+                expanded.push(cur);
+                if (j + 1 < tokens.length) {
+                    const nxt = tokens[j + 1];
+                    const curEndsValue = cur.type === "NUM" || cur.type === "VAR" || (cur.type === "OP" && cur.value === ")");
+                    const nxtStartsValue = nxt.type === "VAR" || nxt.type === "FUNC" || (nxt.type === "NUM" && cur.type !== "NUM") || (nxt.type === "OP" && nxt.value === "(");
+                    if (curEndsValue && nxtStartsValue) {
+                        expanded.push({ type: "OP", value: "*" });
+                    }
+                }
+            }
+            return expanded;
+        }
+
+        function evaluateExpression(input, varValues) {
+            const tokens = tokenizeMath(input);
+            if (tokens.length === 0) throw new Error("Empty expression");
+            let pos = 0;
+
+            function peek() { return tokens[pos]; }
+            function consume() { return tokens[pos++]; }
+
+            function parseAddSub() {
+                let left = parseMulDiv();
+                while (peek() && peek().type === "OP" && (peek().value === "+" || peek().value === "-")) {
+                    const op = consume().value;
+                    const right = parseMulDiv();
+                    left = op === "+" ? left + right : left - right;
+                }
+                return left;
+            }
+
+            function parseMulDiv() {
+                let left = parseUnary();
+                while (peek() && peek().type === "OP" && (peek().value === "*" || peek().value === "/")) {
+                    const op = consume().value;
+                    const right = parseUnary();
+                    left = op === "*" ? left * right : left / right;
+                }
+                return left;
+            }
+
+            function parseUnary() {
+                if (peek() && peek().type === "OP" && (peek().value === "+" || peek().value === "-")) {
+                    const op = consume().value;
+                    const val = parseUnary();
+                    return op === "-" ? -val : val;
+                }
+                return parsePower();
+            }
+
+            function parsePower() {
+                let base = parsePrimary();
+                if (peek() && peek().type === "OP" && peek().value === "^") {
+                    consume();
+                    const exp = parseUnary();
+                    if (base < 0 && Math.abs(exp - 1 / 3) < 1e-9) {
+                        base = -Math.pow(-base, 1 / 3);
+                    } else {
+                        base = Math.pow(base, exp);
+                    }
+                }
+                return base;
+            }
+
+            function parsePrimary() {
+                const tok = peek();
+                if (!tok) throw new Error("Unexpected end");
+
+                if (tok.type === "NUM") {
+                    consume();
+                    return tok.value;
+                }
+
+                if (tok.type === "VAR") {
+                    consume();
+                    if (!(tok.value in varValues)) throw new Error("Unknown variable");
+                    return varValues[tok.value];
+                }
+
+                if (tok.type === "FUNC") {
+                    const fn = consume().value;
+                    if (!peek() || peek().type !== "OP" || peek().value !== "(") throw new Error("Expected '('");
+                    consume();
+                    const arg1 = parseAddSub();
+                    if (!peek() || peek().type !== "OP" || peek().value !== ")") throw new Error("Expected ')'");
+                    consume();
+                    if (fn === "sqrt") return Math.sqrt(arg1);
+                    if (fn === "cbrt") return Math.cbrt(arg1);
+                    if (fn === "abs") return Math.abs(arg1);
+                }
+
+                if (tok.type === "OP" && tok.value === "(") {
+                    consume();
+                    const val = parseAddSub();
+                    if (!peek() || peek().type !== "OP" || peek().value !== ")") throw new Error("Mismatched parentheses");
+                    consume();
+                    return val;
+                }
+
+                throw new Error("Invalid syntax");
+            }
+
+            const result = parseAddSub();
+            if (pos !== tokens.length) throw new Error("Unexpected trailing tokens");
+            return result;
+        }
+
+        const TEST_POINTS = [
+            { x: 1.6, y: 2.4 },
+            { x: 3.5, y: 1.9 },
+            { x: 2.3, y: 3.2 },
+            { x: 4.1, y: 1.5 }
+        ];
+
+        function checkOrderedPair(rawStr, evalXFn, evalYFn) {
+            const stripped = rawStr.trim().replace(/^\(/, "").replace(/\)$/, "");
+            const parts = stripped.split(",");
+            if (parts.length !== 2) return { ok: false, reason: "syntax" };
+            try {
+                const ax = evaluateExpression(parts[0], {});
+                const ay = evaluateExpression(parts[1], {});
+                if (!Number.isFinite(ax) || !Number.isFinite(ay)) return { ok: false, reason: "syntax" };
+                if (Math.abs(ax - evalXFn()) > 1e-6 || Math.abs(ay - evalYFn()) > 1e-6) {
+                    return { ok: false, reason: "math" };
+                }
+                return { ok: true };
+            } catch (_) {
+                return { ok: false, reason: "syntax" };
+            }
+        }
+
+        function validateStudentAnswer(problem, rawInput) {
+            const trimmed = (rawInput || "").trim();
+            if (!trimmed) return { ok: false, reason: "empty" };
+
+            if (problem.type === "point") {
+                return checkOrderedPair(trimmed, problem.evalX, problem.evalY);
+            }
+
+            const cleaned = trimmed
+                .replace(/^(?:f\^-1\(x\)|f⁻¹\(x\)|\(f\s*o\s*g\)\(x\)|\(g\s*o\s*f\)\(x\)|[a-zA-Z]\([^)]*\)|[a-zA-Z])\s*=\s*/i, "")
+                .replace(/\s*(?:times|presses|tricycles|bicycles)\s*$/i, "")
+                .trim();
+            if (!cleaned) return { ok: false, reason: "empty" };
+
+            const trials = problem.vars && problem.vars.length > 0 ? TEST_POINTS : [{}];
+            try {
+                for (const pt of trials) {
+                    const expected = problem.evalTarget(pt);
+                    const actual = evaluateExpression(cleaned, pt);
+                    if (!Number.isFinite(actual)) return { ok: false, reason: "math" };
+                    if (Math.abs(actual - expected) > 1e-6) return { ok: false, reason: "math" };
+                }
+            } catch (_) {
+                return { ok: false, reason: "syntax" };
+            }
+
+            if (problem.formCheck && !problem.formCheck(cleaned)) {
+                return { ok: false, reason: "form" };
+            }
+
+            return { ok: true };
+        }
+
+        /* ---------------------------------------------------------------------
+           4. AUTO-SAVE STATE MANAGEMENT & GRADE TOKEN GENERATOR
+           --------------------------------------------------------------------- */
+        let state = {
+            firstName: "",
+            lastName: "",
+            completed: {},
+            solved: {},
+            revealed: {},
+            attempts: {},
+            attemptHistory: {},
+            inputs: {},
+            celebratedAuto: false
+        };
+
+        let saveTimeout;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === "object") {
+                        state.firstName = parsed.firstName || "";
+                        state.lastName = parsed.lastName || "";
+                        state.completed = parsed.completed || {};
+                        state.solved = parsed.solved || {};
+                        state.revealed = parsed.revealed || {};
+                        state.attempts = parsed.attempts || {};
+                        state.attemptHistory = parsed.attemptHistory || {};
+                        state.inputs = parsed.inputs || {};
+                        state.celebratedAuto = Boolean(parsed.celebratedAuto);
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function saveState() {
+            const statusEl = document.getElementById("save-status-text");
+            if (statusEl) {
+                statusEl.textContent = "Saving...";
+                statusEl.style.color = "var(--accent-crimson)";
+            }
+
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    if (statusEl) {
+                        statusEl.textContent = "Auto-saved locally at " + new Date().toLocaleTimeString();
+                        statusEl.style.color = "var(--ink-secondary)";
+                    }
+                } catch (_) {}
+            }, 400);
+            renderInlineGradeRecord();
+        }
+
+        function renderInlineGradeRecord() {
+            const firstName = (state.firstName || document.getElementById("student-first-name").value || "").trim() || "Anonymous";
+            const lastName = (state.lastName || document.getElementById("student-last-name").value || "").trim() || "Student";
+
+            const solvedCount = ALL_PROBLEMS.filter((p) => Boolean(state.solved[p.id])).length;
+            const durationSec = Math.max(1, Math.round((Date.now() - moduleStartTime) / 1000));
+
+            const breakdown = ALL_PROBLEMS.map((p) => {
+                const isSolved = Boolean(state.solved[p.id]);
+                const isRevealed = Boolean(state.revealed[p.id]);
+                const isCheckedOnly = Boolean(state.completed[p.id]) && !isSolved && !isRevealed;
+                const statusChar = isSolved ? "S" : (isCheckedOnly ? "P" : "F");
+                const attCount = state.attempts[p.id] || 0;
+                const hist = state.attemptHistory[p.id] || [];
+                const ansList = hist.length > 0
+                    ? hist.map((a) => String(a).replace(/[|;:]/g, "_")).join(",")
+                    : (state.inputs[p.id] ? String(state.inputs[p.id]).replace(/[|;:]/g, "_") : "none");
+                return `${p.tokenLabel}:${statusChar}:att=${attCount}:ans=[${ansList}]`;
+            });
+
+            const payload = `${ASSIGNMENT_TITLE}|${lastName}, ${firstName}|${solvedCount}/${TOTAL_PROBLEMS}|${durationSec}s|${breakdown.join(";")}`;
+            const encodedToken = `MATH-GRADE::${btoa(payload)}`;
+
+            const pct = Math.round((solvedCount / TOTAL_PROBLEMS) * 100);
+            document.getElementById("token-summary-text").innerHTML =
+                `<strong>Student:</strong> ${escapeHtml(firstName)} ${escapeHtml(lastName)} &middot; <strong>Verified Score:</strong> ${solvedCount} / ${TOTAL_PROBLEMS} (${pct}%) &middot; <strong>Time:</strong> ${durationSec}s`;
+            document.getElementById("token-string-box").textContent = encodedToken;
+
+            const telEl = document.getElementById("celebrate-telemetry-text");
+            if (telEl) {
+                telEl.textContent = `VERIFIED PROGRESS: ${solvedCount} / ${TOTAL_PROBLEMS} PROBLEMS (${pct}%)`;
+            }
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        /* ---------------------------------------------------------------------
+           5. KATEX AUTO-RENDER HELPER
+           --------------------------------------------------------------------- */
+        function renderAllMath(rootEl) {
+            const target = rootEl || document.body;
+            if (typeof window.renderMathInElement === "function") {
+                try {
+                    window.renderMathInElement(target, {
+                        delimiters: [
+                            { left: "$$", right: "$$", display: true },
+                            { left: "$", right: "$", display: false }
+                        ],
+                        throwOnError: false
+                    });
+                } catch (_) {}
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           6. BUILD UI: LAWS CARD & ALL 14 CONSECUTIVELY NUMBERED PROBLEMS
+           --------------------------------------------------------------------- */
+        function buildLawsCard() {
+            const grid = document.getElementById("laws-grid");
+            grid.innerHTML = "";
+            LAWS_DATA.forEach((law) => {
+                const item = document.createElement("div");
+                item.className = "law-item";
+                item.innerHTML = `
+                    <span class="law-name">${law.name}</span>
+                    <span>$${law.tex}$</span>
+                `;
+                grid.appendChild(item);
+            });
+        }
+
+        const SYMBOL_BUTTONS = [
+            { label: "^", insert: "^", cursorOffset: 0 },
+            { label: "/", insert: "/", cursorOffset: 0 },
+            { label: "sqrt()", insert: "sqrt()", cursorOffset: -1 },
+            { label: "cbrt()", insert: "cbrt()", cursorOffset: -1 },
+            { label: "abs()", insert: "abs()", cursorOffset: -1 },
+            { label: "()", insert: "()", cursorOffset: -1 }
+        ];
+
+        function buildHomeworkUI() {
+            const container = document.getElementById("homework-container");
+            container.innerHTML = "";
+            let consecutiveNumber = 0;
+
+            SECTIONS.forEach((sec) => {
+                const sectionEl = document.createElement("section");
+                sectionEl.className = "tufte-section";
+                sectionEl.id = sec.id;
+
+                sectionEl.innerHTML = `
+                    <div class="section-header-row tufte-row">
+                        <div class="main-col section-heading-box">
+                            <span class="section-numeral">${sec.numeral}</span>
+                            <h2 class="section-title">${sec.title}</h2>
+                            <p class="section-directions">${sec.directions}</p>
+                        </div>
+                        <div class="margin-col section-margin-label" aria-hidden="true">Margin Notes</div>
+                    </div>
+                `;
+
+                sec.problems.forEach((prob) => {
+                    consecutiveNumber++;
+                    const displayNum = `${consecutiveNumber}.`;
+                    const isDone = Boolean(state.completed[prob.id]);
+                    const isSolved = Boolean(state.solved[prob.id]);
+                    const isRevealed = Boolean(state.revealed[prob.id]);
+                    const savedVal = state.inputs[prob.id] || "";
+                    const hasHint = Array.isArray(prob.inlineHintParts) && prob.inlineHintParts.length > 0;
+
+                    const row = document.createElement("article");
+                    row.className = "problem-row tufte-row" + (isDone ? " is-completed" : "") + (isRevealed ? " is-revealed" : "");
+                    row.id = "row-" + prob.id;
+
+                    const mainCol = document.createElement("div");
+                    mainCol.className = "main-col problem-main";
+
+                    const topBar = document.createElement("div");
+                    topBar.className = "problem-top";
+
+                    const promptWrap = document.createElement("div");
+                    promptWrap.className = "problem-prompt";
+
+                    const numSpan = document.createElement("span");
+                    numSpan.className = "problem-num";
+                    numSpan.textContent = displayNum;
+
+                    const textSpan = document.createElement("span");
+                    textSpan.className = "problem-text";
+                    textSpan.innerHTML = prob.promptParts.map((part) => part.tex ? `$${part.tex}$` : part.text).join("");
+
+                    promptWrap.appendChild(numSpan);
+                    promptWrap.appendChild(textSpan);
+
+                    const statusGroup = document.createElement("div");
+                    statusGroup.className = "problem-status-group";
+
+                    const statusBadge = document.createElement("span");
+                    statusBadge.className = "status-badge";
+
+                    const resetProbBtn = document.createElement("button");
+                    resetProbBtn.type = "button";
+                    resetProbBtn.className = "problem-reset-btn";
+                    resetProbBtn.textContent = "Reset";
+                    resetProbBtn.title = `Reset question ${displayNum}`;
+
+                    const checkLabel = document.createElement("label");
+                    checkLabel.className = "paper-check-label";
+                    checkLabel.title = "Track completion for work done on paper";
+                    const checkbox = document.createElement("input");
+                    checkbox.type = "checkbox";
+                    checkbox.checked = isDone;
+                    checkbox.setAttribute("aria-label", `Mark question ${displayNum} completed`);
+                    const checkText = document.createElement("span");
+                    checkText.textContent = isDone ? "Completed" : "Mark Completed";
+                    checkLabel.appendChild(checkbox);
+                    checkLabel.appendChild(checkText);
+
+                    statusGroup.appendChild(statusBadge);
+                    statusGroup.appendChild(resetProbBtn);
+                    statusGroup.appendChild(checkLabel);
+
+                    topBar.appendChild(promptWrap);
+                    topBar.appendChild(statusGroup);
+                    mainCol.appendChild(topBar);
+
+                    // Render inline hint ONLY for the first problem in each pair
+                    if (hasHint) {
+                        const inlineHint = document.createElement("div");
+                        inlineHint.className = "inline-hint-box";
+                        const inlineHintLabel = document.createElement("span");
+                        inlineHintLabel.className = "inline-hint-label";
+                        inlineHintLabel.textContent = "Hint:";
+                        inlineHint.appendChild(inlineHintLabel);
+                        const hintBody = document.createElement("span");
+                        hintBody.innerHTML = prob.inlineHintParts.map((part) => part.tex ? `$${part.tex}$` : part.text).join("");
+                        inlineHint.appendChild(hintBody);
+                        mainCol.appendChild(inlineHint);
+                    }
+
+                    const controls = document.createElement("div");
+                    controls.className = "answer-controls";
+
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.className = "math-input";
+                    input.id = "input-" + prob.id;
+                    input.value = typeof savedVal === "string" ? savedVal : "";
+                    input.placeholder = prob.type === "point" ? "Enter ordered pair..." : "Enter your answer...";
+                    input.autocomplete = "off";
+                    input.spellcheck = false;
+                    input.setAttribute("aria-label", `Your answer for question ${displayNum}`);
+                    controls.appendChild(input);
+
+                    const checkBtn = document.createElement("button");
+                    checkBtn.type = "button";
+                    checkBtn.className = "tufte-action-btn";
+                    checkBtn.textContent = "Check";
+                    controls.appendChild(checkBtn);
+                    mainCol.appendChild(controls);
+
+                    const symBar = document.createElement("div");
+                    symBar.className = "symbol-bar";
+                    symBar.setAttribute("aria-label", "Math symbol helpers");
+                    const symLabel = document.createElement("span");
+                    symLabel.className = "symbol-bar-label";
+                    symLabel.textContent = "Insert:";
+                    symBar.appendChild(symLabel);
+
+                    SYMBOL_BUTTONS.forEach((sb) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "sym-btn";
+                        btn.textContent = sb.label;
+                        btn.addEventListener("mousedown", (e) => {
+                            e.preventDefault();
+                            if (input && !input.disabled) {
+                                insertAtCursor(input, sb.insert, sb.cursorOffset);
+                            }
+                        });
+                        symBar.appendChild(btn);
+                    });
+                    mainCol.appendChild(symBar);
+
+                    const attemptRow = document.createElement("div");
+                    attemptRow.className = "attempt-row";
+                    const attemptLabel = document.createElement("span");
+                    attemptLabel.textContent = "Attempts:";
+                    const dotsWrap = document.createElement("span");
+                    dotsWrap.className = "attempt-dots";
+                    const dotEls = [];
+                    for (let d = 0; d < MAX_ATTEMPTS; d++) {
+                        const dot = document.createElement("span");
+                        dot.className = "attempt-dot";
+                        dotsWrap.appendChild(dot);
+                        dotEls.push(dot);
+                    }
+                    const attemptText = document.createElement("span");
+                    attemptRow.appendChild(attemptLabel);
+                    attemptRow.appendChild(dotsWrap);
+                    attemptRow.appendChild(attemptText);
+                    mainCol.appendChild(attemptRow);
+
+                    const feedback = document.createElement("div");
+                    feedback.className = "feedback-msg";
+                    feedback.setAttribute("aria-live", "polite");
+                    mainCol.appendChild(feedback);
+
+                    const solutionPanel = document.createElement("div");
+                    solutionPanel.className = "solution-panel";
+                    solutionPanel.innerHTML = `
+                        <div class="solution-panel-header">Solution Revealed</div>
+                        <div class="solution-steps">${prob.solutionStepsTex}</div>
+                        <div class="solution-final">
+                            <span style="font-size:0.85rem; font-style:italic; color:var(--ink-muted); margin-right:0.4rem;">Answer:</span>
+                            <span>${prob.solutionFinalTex}</span>
+                        </div>
+                    `;
+                    mainCol.appendChild(solutionPanel);
+
+                    const noteAside = document.createElement("aside");
+                    noteAside.className = "margin-col";
+                    if (prob.marginNote) {
+                        const noteBox = document.createElement("div");
+                        noteBox.className = "margin-note";
+                        noteBox.setAttribute("aria-label", `Note for question ${displayNum}`);
+                        const marker = document.createElement("span");
+                        marker.className = "sidenote-marker";
+                        marker.textContent = `Note ${consecutiveNumber}`;
+                        noteBox.appendChild(marker);
+                        const noteSpan = document.createElement("span");
+                        noteSpan.innerHTML = prob.marginNote;
+                        noteBox.appendChild(noteSpan);
+                        noteAside.appendChild(noteBox);
+                    }
+
+                    function syncProblemVisualState() {
+                        const done = Boolean(state.completed[prob.id]);
+                        const solved = Boolean(state.solved[prob.id]);
+                        const revealed = Boolean(state.revealed[prob.id]);
+                        const used = state.attempts[prob.id] || 0;
+
+                        row.classList.toggle("is-completed", done);
+                        row.classList.toggle("is-revealed", revealed);
+                        checkbox.checked = done;
+                        checkText.textContent = done ? "Completed" : "Mark Completed";
+
+                        statusBadge.className = "status-badge";
+                        if (solved) {
+                            statusBadge.classList.add("solved");
+                            statusBadge.textContent = "Solved";
+                        } else if (revealed) {
+                            statusBadge.classList.add("revealed");
+                            statusBadge.textContent = "Revealed";
+                        } else {
+                            statusBadge.textContent = "";
+                        }
+
+                        const hasActivity = done || solved || revealed || used > 0 || (input.value && input.value.trim().length > 0);
+                        resetProbBtn.classList.toggle("visible", Boolean(hasActivity));
+
+                        dotEls.forEach((dot, idx) => {
+                            dot.className = "attempt-dot";
+                            if (solved && idx < Math.max(1, used)) {
+                                dot.classList.add("solved");
+                            } else if (idx < used) {
+                                dot.classList.add("used");
+                            }
+                        });
+
+                        if (solved) {
+                            attemptText.textContent = "Solved";
+                        } else if (revealed) {
+                            attemptText.textContent = `3 of ${MAX_ATTEMPTS} used`;
+                        } else {
+                            attemptText.textContent = `${used} of ${MAX_ATTEMPTS}`;
+                        }
+
+                        solutionPanel.classList.toggle("visible", revealed);
+                        const locked = revealed || solved;
+                        input.disabled = locked;
+                        checkBtn.disabled = locked;
+                        if (locked) {
+                            symBar.classList.remove("visible");
+                        }
+                    }
+
+                    syncProblemVisualState();
+                    if (isRevealed) {
+                        feedback.className = "feedback-msg revealed";
+                        feedback.textContent = "3 of 3 attempts used — solution revealed below.";
+                    } else if (isSolved) {
+                        feedback.className = "feedback-msg correct";
+                        feedback.textContent = "✓ Verified — correct!";
+                    }
+
+                    input.addEventListener("focus", () => {
+                        if (input.disabled) return;
+                        document.querySelectorAll(".symbol-bar.visible").forEach((bar) => {
+                            if (bar !== symBar) bar.classList.remove("visible");
+                        });
+                        symBar.classList.add("visible");
+                    });
+
+                    input.addEventListener("input", () => {
+                        state.inputs[prob.id] = input.value;
+                        saveState();
+                        syncProblemVisualState();
+                    });
+
+                    input.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter") {
+                            e.preventDefault();
+                            if (!checkBtn.disabled) runCheck();
+                        }
+                    });
+
+                    function runCheck() {
+                        if (state.revealed[prob.id] || state.solved[prob.id]) return;
+
+                        const rawVal = input.value;
+                        const res = validateStudentAnswer(prob, rawVal);
+
+                        if (res.ok) {
+                            if (!state.attemptHistory[prob.id]) state.attemptHistory[prob.id] = [];
+                            state.attemptHistory[prob.id].push(rawVal.trim());
+                            state.solved[prob.id] = true;
+                            delete state.revealed[prob.id];
+                            state.completed[prob.id] = true;
+                            saveState();
+                            feedback.className = "feedback-msg correct";
+                            feedback.textContent = "✓ Verified — correct!";
+                            syncProblemVisualState();
+                            updateProgressUI(true);
+                            return;
+                        }
+
+                        if (res.reason === "empty") {
+                            feedback.className = "feedback-msg incorrect";
+                            feedback.textContent = "Please enter an answer before checking.";
+                            return;
+                        }
+
+                        if (res.reason === "syntax") {
+                            feedback.className = "feedback-msg incorrect";
+                            feedback.textContent = prob.type === "point"
+                                ? "Please enter your solution as an ordered pair (x, y) with parentheses and a comma. (Does not count as an attempt.)"
+                                : "Could not parse that expression. Check parentheses and use ^, /, sqrt(), cbrt(), or abs(). (Does not count as an attempt.)";
+                            return;
+                        }
+
+                        if (!state.attemptHistory[prob.id]) state.attemptHistory[prob.id] = [];
+                        state.attemptHistory[prob.id].push(rawVal.trim());
+
+                        const nextAttempts = Math.min(MAX_ATTEMPTS, (state.attempts[prob.id] || 0) + 1);
+                        state.attempts[prob.id] = nextAttempts;
+
+                        if (nextAttempts >= MAX_ATTEMPTS) {
+                            state.revealed[prob.id] = true;
+                            state.completed[prob.id] = true;
+                            saveState();
+                            feedback.className = "feedback-msg revealed";
+                            feedback.textContent = `3 of ${MAX_ATTEMPTS} attempts used — solution revealed below.`;
+                            syncProblemVisualState();
+                            renderAllMath(solutionPanel);
+                            updateProgressUI(true);
+                        } else {
+                            saveState();
+                            const remaining = MAX_ATTEMPTS - nextAttempts;
+                            const hintLead = res.reason === "form"
+                                ? "Equivalent in value, but please simplify completely with positive exponents."
+                                : (remaining === 1
+                                    ? "Not quite — 1 attempt remaining."
+                                    : (hasHint ? "Not quite — check the hint above!" : "Not quite — review your steps and try again."));
+                            feedback.className = "feedback-msg incorrect";
+                            feedback.textContent = `${hintLead} (Attempt ${nextAttempts} of ${MAX_ATTEMPTS})`;
+                            syncProblemVisualState();
+                        }
+                    }
+
+                    checkBtn.addEventListener("click", runCheck);
+
+                    checkbox.addEventListener("change", () => {
+                        if (checkbox.checked) {
+                            state.completed[prob.id] = true;
+                        } else {
+                            delete state.completed[prob.id];
+                        }
+                        saveState();
+                        syncProblemVisualState();
+                        updateProgressUI(true);
+                    });
+
+                    resetProbBtn.addEventListener("click", () => {
+                        delete state.completed[prob.id];
+                        delete state.solved[prob.id];
+                        delete state.revealed[prob.id];
+                        delete state.attempts[prob.id];
+                        delete state.attemptHistory[prob.id];
+                        delete state.inputs[prob.id];
+                        input.value = "";
+                        feedback.className = "feedback-msg";
+                        feedback.textContent = "";
+                        saveState();
+                        syncProblemVisualState();
+                        updateProgressUI(false);
+                    });
+
+                    row.appendChild(mainCol);
+                    row.appendChild(noteAside);
+                    sectionEl.appendChild(row);
+                });
+
+                container.appendChild(sectionEl);
+            });
+            saveState();
+            renderAllMath(container);
+        }
+
+        function insertAtCursor(input, text, cursorOffset) {
+            const start = input.selectionStart || 0;
+            const end = input.selectionEnd || 0;
+            const val = input.value;
+            input.value = val.slice(0, start) + text + val.slice(end);
+            const newPos = start + text.length + cursorOffset;
+            input.focus();
+            input.setSelectionRange(newPos, newPos);
+            input.dispatchEvent(new Event("input"));
+        }
+
+        function updateProgressUI(allowAutoCelebrate) {
+            const count = Object.keys(state.completed).length;
+            const pct = Math.round((count / TOTAL_PROBLEMS) * 100);
+            document.getElementById("progress-label").textContent = `${count} / ${TOTAL_PROBLEMS} Completed`;
+            document.getElementById("progress-fill").style.width = `${pct}%`;
+            document.getElementById("progress-bar-role").setAttribute("aria-valuenow", String(count));
+
+            if (allowAutoCelebrate && count === TOTAL_PROBLEMS && !state.celebratedAuto) {
+                state.celebratedAuto = true;
+                saveState();
+                setTimeout(() => {
+                    openCelebrateModal(false);
+                }, 550);
+            }
+        }
+
+        /* ---------------------------------------------------------------------
+           7. CELEBRATION ENGINE (COORDINATE CURVES, REFLECTIONS & STARBURSTS)
+           --------------------------------------------------------------------- */
+        const celebrateModal = document.getElementById("celebrate-modal");
+        const celebrateCanvas = document.getElementById("celebrate-canvas");
+        const celebrateCtx = celebrateCanvas.getContext("2d");
+
+        let celebrateRaf = null;
+        let phase = 0;
+        let bursts = [];
+
+        function resizeCelebrateCanvas() {
+            celebrateCanvas.width = window.innerWidth;
+            celebrateCanvas.height = window.innerHeight;
+        }
+
+        function spawnStarburst(cx, cy, count) {
+            const x = cx !== undefined ? cx : celebrateCanvas.width * 0.5;
+            const y = cy !== undefined ? cy : celebrateCanvas.height * 0.45;
+            const palette = ["#fbbf24", "#38bdf8", "#34d399", "#f87171", "#c084fc", "#fffff8"];
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const sp = 1.8 + Math.random() * 6.2;
+                bursts.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(a) * sp,
+                    vy: Math.sin(a) * sp - 1.2,
+                    r: 2 + Math.random() * 3.5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: 0.008 + Math.random() * 0.01
+                });
+            }
+        }
+
+        function animateCelebration() {
+            const w = celebrateCanvas.width;
+            const h = celebrateCanvas.height;
+            const cx = w * 0.5;
+            const cy = h * 0.52;
+            phase += 0.025;
+
+            celebrateCtx.fillStyle = "rgba(15, 23, 42, 0.24)";
+            celebrateCtx.fillRect(0, 0, w, h);
+
+            celebrateCtx.save();
+            celebrateCtx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+            celebrateCtx.lineWidth = 1;
+            celebrateCtx.beginPath();
+            celebrateCtx.moveTo(0, cy);
+            celebrateCtx.lineTo(w, cy);
+            celebrateCtx.moveTo(cx, 0);
+            celebrateCtx.lineTo(cx, h);
+            celebrateCtx.stroke();
+
+            celebrateCtx.setLineDash([5, 5]);
+            celebrateCtx.strokeStyle = "rgba(251, 191, 36, 0.22)";
+            celebrateCtx.beginPath();
+            const diag = Math.min(w, h) * 0.45;
+            celebrateCtx.moveTo(cx - diag, cy + diag);
+            celebrateCtx.lineTo(cx + diag, cy - diag);
+            celebrateCtx.stroke();
+            celebrateCtx.restore();
+
+            const scale = Math.min(w, h) * 0.26;
+            celebrateCtx.save();
+            celebrateCtx.beginPath();
+            for (let t = 0; t <= Math.PI * 2 + 0.05; t += 0.03) {
+                const r = scale * (0.65 + 0.35 * Math.cos(4 * t + phase));
+                const px = cx + r * Math.cos(t + phase * 0.3);
+                const py = cy + r * Math.sin(t + phase * 0.3);
+                if (t === 0) celebrateCtx.moveTo(px, py);
+                else celebrateCtx.lineTo(px, py);
+            }
+            celebrateCtx.closePath();
+            celebrateCtx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+            celebrateCtx.lineWidth = 2;
+            celebrateCtx.stroke();
+            celebrateCtx.restore();
+
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const p = bursts[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.04;
+                p.vx *= 0.99;
+                p.alpha -= p.decay;
+
+                celebrateCtx.save();
+                celebrateCtx.globalAlpha = Math.max(0, p.alpha);
+                celebrateCtx.fillStyle = p.color;
+                celebrateCtx.beginPath();
+                celebrateCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                celebrateCtx.fill();
+                celebrateCtx.restore();
+
+                if (p.alpha <= 0) bursts.splice(i, 1);
+            }
+
+            celebrateRaf = requestAnimationFrame(animateCelebration);
+        }
+
+        /* ---------------------------------------------------------------------
+           8. WEB AUDIO API HARMONIC CHIMES
+           --------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let chimeTimer = null;
+        let chimeStep = 0;
+        const CHIME_NOTES = [261.63, 329.63, 392.00, 493.88, 587.33, 493.88, 392.00, 329.63];
+
+        function playChime(freq, durSec) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + durSec + 0.02);
+        }
+
+        function scheduleChimes() {
+            if (!isAudioPlaying) return;
+            const freq = CHIME_NOTES[chimeStep % CHIME_NOTES.length];
+            playChime(freq, 0.55);
+            chimeStep++;
+            chimeTimer = setTimeout(scheduleChimes, 340);
+        }
+
+        function startAudio() {
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                if (!isAudioPlaying) {
+                    isAudioPlaying = true;
+                    chimeStep = 0;
+                    updateAudioBtn();
+                    scheduleChimes();
+                }
+            } catch (_) {}
+        }
+
+        function stopAudio() {
+            isAudioPlaying = false;
+            if (chimeTimer) {
+                clearTimeout(chimeTimer);
+                chimeTimer = null;
+            }
+            updateAudioBtn();
+        }
+
+        function updateAudioBtn() {
+            const btn = document.getElementById("celebrate-audio-btn");
+            const lbl = document.getElementById("celebrate-audio-label");
+            btn.setAttribute("aria-pressed", String(isAudioPlaying));
+            lbl.textContent = isAudioPlaying ? "Mute Harmonic Chimes" : "Enable Harmonic Chimes";
+        }
+
+        function openCelebrateModal(isManual) {
+            renderInlineGradeRecord();
+            const completedCount = Object.keys(state.completed).length;
+            const badge = document.getElementById("celebrate-badge");
+            const subtitle = document.getElementById("celebrate-subtitle");
+
+            if (completedCount === TOTAL_PROBLEMS) {
+                badge.textContent = "ALL 14 PROBLEMS COMPLETE // ALGEBRA 2";
+                subtitle.textContent = "Every equation, composition, inverse, transformation, system, radical, and word problem is complete!";
+            } else if (isManual) {
+                badge.textContent = `ALGEBRA 2 // ${completedCount} OF ${TOTAL_PROBLEMS} COMPLETED`;
+                subtitle.textContent = "Orthogonal trajectories, inverse reflections across y = x, and harmonic curves illuminate the coordinate plane.";
+            }
+
+            celebrateModal.classList.add("open");
+            document.body.style.overflow = "hidden";
+            resizeCelebrateCanvas();
+            bursts = [];
+            celebrateCtx.fillStyle = "#0f172a";
+            celebrateCtx.fillRect(0, 0, celebrateCanvas.width, celebrateCanvas.height);
+            spawnStarburst(celebrateCanvas.width * 0.5, celebrateCanvas.height * 0.45, 36);
+            if (!celebrateRaf) animateCelebration();
+        }
+
+        function closeCelebrateModal() {
+            celebrateModal.classList.remove("open");
+            document.body.style.overflow = "";
+            stopAudio();
+            if (celebrateRaf) {
+                cancelAnimationFrame(celebrateRaf);
+                celebrateRaf = null;
+            }
+        }
+
+        function initEvents() {
+            const firstInput = document.getElementById("student-first-name");
+            const lastInput = document.getElementById("student-last-name");
+            firstInput.value = state.firstName;
+            lastInput.value = state.lastName;
+
+            firstInput.addEventListener("input", () => {
+                state.firstName = firstInput.value;
+                saveState();
+            });
+            lastInput.addEventListener("input", () => {
+                state.lastName = lastInput.value;
+                saveState();
+            });
+
+            const lawsBtn = document.getElementById("toggle-laws-btn");
+            const lawsCard = document.getElementById("laws-card");
+            lawsBtn.addEventListener("click", () => {
+                const isOpen = lawsCard.classList.toggle("open");
+                lawsBtn.setAttribute("aria-expanded", String(isOpen));
+                lawsBtn.innerHTML = isOpen
+                    ? "&#9662; Hide Point-Slope, Composition, Inverses, Transformations &amp; Radicals"
+                    : "&#9656; Quick Review: Point-Slope, Composition, Inverses, Transformations &amp; Radicals";
+                if (isOpen) renderAllMath(lawsCard);
+            });
+
+            document.getElementById("open-celebrate-btn").addEventListener("click", () => openCelebrateModal(true));
+            document.getElementById("open-celebrate-btn-2").addEventListener("click", () => openCelebrateModal(true));
+
+            document.getElementById("copy-token-btn").addEventListener("click", () => {
+                const tokenStr = document.getElementById("token-string-box").textContent;
+                const tempArea = document.createElement("textarea");
+                tempArea.value = tokenStr;
+                document.body.appendChild(tempArea);
+                tempArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempArea);
+
+                const confirmEl = document.getElementById("copy-confirm-msg");
+                confirmEl.classList.add("show");
+                setTimeout(() => confirmEl.classList.remove("show"), 2200);
+            });
+
+            document.getElementById("refresh-token-btn").addEventListener("click", renderInlineGradeRecord);
+
+            document.getElementById("celebrate-burst-btn").addEventListener("click", () => {
+                spawnStarburst(celebrateCanvas.width * 0.5, celebrateCanvas.height * 0.45, 36);
+                if (isAudioPlaying) playChime(587.33, 0.45);
+            });
+
+            celebrateCanvas.addEventListener("click", (e) => {
+                spawnStarburst(e.clientX, e.clientY, 28);
+                if (isAudioPlaying) playChime(493.88, 0.4);
+            });
+
+            document.getElementById("celebrate-audio-btn").addEventListener("click", () => {
+                if (isAudioPlaying) stopAudio();
+                else startAudio();
+            });
+
+            document.getElementById("return-homework-btn").addEventListener("click", closeCelebrateModal);
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && celebrateModal.classList.contains("open")) {
+                    closeCelebrateModal();
+                }
+            });
+
+            const resetBtn = document.getElementById("reset-progress-btn");
+            const confirmInline = document.getElementById("reset-confirm-inline");
+            resetBtn.addEventListener("click", () => {
+                confirmInline.style.display = "inline";
+            });
+            document.getElementById("confirm-reset-no").addEventListener("click", () => {
+                confirmInline.style.display = "none";
+            });
+            document.getElementById("confirm-reset-yes").addEventListener("click", () => {
+                const keptFirst = state.firstName;
+                const keptLast = state.lastName;
+                state = {
+                    firstName: keptFirst,
+                    lastName: keptLast,
+                    completed: {},
+                    solved: {},
+                    revealed: {},
+                    attempts: {},
+                    attemptHistory: {},
+                    inputs: {},
+                    celebratedAuto: false
+                };
+                saveState();
+                confirmInline.style.display = "none";
+                buildHomeworkUI();
+                renderAllMath(document.body);
+                updateProgressUI(false);
+            });
+
+            window.addEventListener("resize", () => {
+                if (celebrateModal.classList.contains("open")) {
+                    resizeCelebrateCanvas();
+                }
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            buildLawsCard();
+            buildHomeworkUI();
+            initEvents();
+            updateProgressUI(false);
+            renderInlineGradeRecord();
+
+            if (typeof window.renderMathInElement === "function") {
+                renderAllMath(document.body);
+            } else {
+                window.addEventListener("load", () => renderAllMath(document.body));
+            }
+        });
+    })();
+</script>
+</body>
+</html>
