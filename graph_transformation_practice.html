@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graph Transformation Practice</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Newsreader (Serif) & Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    #graphCanvas {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .math-font {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Subtle shake animation for incorrect / zero-progress feedback */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    /* Floating & twinkle animations for Unicorn Modal */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .animate-twinkle {
+      animation: twinkle 1.8s ease-in-out infinite;
+    }
+    /* Inline fraction styling for 1/(x - h) */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.14em;
+      line-height: 1.08;
+      font-size: 0.82em;
+    }
+    .math-frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.25em 0.08em;
+    }
+    .math-frac-den {
+      padding: 0.08em 0.25em 0;
+    }
+    /* Single-line auto-fit target equation container */
+    #targetEquationDisplay {
+      white-space: nowrap;
+      overflow: hidden;
+      display: block;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Full-screen Confetti Overlay Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 z-50 pointer-events-none hidden"></canvas>
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- PROGRESS TRACKER DASHBOARD (Mastery 7 & Unicorn 15)                 -->
+    <!-- =================================================================== -->
+    <section id="progressTrackerPanel" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-5 transition-all">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 font-bold text-lg shrink-0 math-font">
+            <span id="totalSolvedCount">0</span>
+          </div>
+          <div>
+            <h2 class="font-serif text-lg font-bold text-slate-900 leading-tight">Progress Tracker</h2>
+            <p class="text-xs text-slate-500">
+              Complete both Step 1 and Step 2 accurately to earn +1 progress. Incorrect attempts add no progress.
+            </p>
+          </div>
+        </div>
+
+        <!-- Two Progress Bars -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1 max-w-2xl">
+          <!-- Bar 1: Mastery Goal (0 / 7) -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700 flex items-center gap-1.5">
+                <span>Mastery Goal</span>
+                <span id="masteryBadge" class="hidden px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">ACHIEVED</span>
+              </span>
+              <span id="masteryLabel" class="text-slate-600 math-font">0 / 7</span>
+            </div>
+            <div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+              <div id="masteryBar" class="h-full bg-blue-600 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Bar 2: Unicorn Challenge (0 / 15) -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700 flex items-center gap-1.5">
+                <span>Unicorn Challenge</span>
+                <span id="unicornBadge" class="hidden px-1.5 py-0.5 rounded bg-fuchsia-100 text-fuchsia-800 text-[10px] font-bold">UNICORN!</span>
+              </span>
+              <span id="unicornLabel" class="text-slate-600 math-font">0 / 15</span>
+            </div>
+            <div class="h-3 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+              <div id="unicornBar" class="h-full bg-violet-600 rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mastery Celebration Banner (shown at 7+ correct) -->
+      <div id="masteryBanner" class="hidden mt-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 text-emerald-900">
+          <span class="text-xl" aria-hidden="true">&#127881;</span>
+          <span class="font-bold text-sm sm:text-base">Mastery Achieved! 7 Correct Solutions!</span>
+          <span class="text-xs sm:text-sm text-emerald-800">Your Mastery Token is ready below &mdash; keep going to 15 for a Unicorn!</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="scrollToMasteryBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+            Claim Mastery Token
+          </button>
+          <button id="dismissMasteryBannerBtn" type="button" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline cursor-pointer">
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- HEADER & TARGET EQUATION                                            -->
+    <!-- =================================================================== -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+            Algebra 2 &amp; Precalculus
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+            Graph Transformation Practice
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Identify the horizontal and vertical shifts, choose the correct parent function, and graph the transformed equation.
+          </p>
+        </div>
+
+        <!-- Target Equation Card & Random Problem Button -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 min-w-0">
+          <div class="bg-blue-50/80 border border-blue-200 rounded-xl px-4 py-3 text-center w-full sm:w-[290px] md:w-[320px] shrink-0 overflow-hidden">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-0.5">
+              Target Equation
+            </div>
+            <div id="targetEquationDisplay" class="font-bold text-blue-950 math-font leading-snug" style="font-size: 34px;">
+              f(x) = (x &minus; 2)<sup>2</sup> + 3
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col gap-2 shrink-0">
+            <button
+              id="newRandomBtn"
+              type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200 rounded-xl hover:bg-blue-100 active:scale-[0.98] transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Try Random Problem
+            </button>
+            <button
+              id="resetProblemBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-xl hover:bg-slate-200 active:scale-[0.98] transition cursor-pointer"
+            >
+              Reset Problem
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3 sm:gap-6">
+        <div class="flex items-center gap-2.5">
+          <span id="step1IndicatorBadge" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-blue-600 text-white shadow-xs transition-colors">1</span>
+          <span class="text-sm font-semibold text-slate-900">Identify Transformations</span>
+        </div>
+        <div class="flex-1 h-1 bg-slate-200 rounded-full overflow-hidden max-w-[110px]">
+          <div id="stepConnectorBar" class="h-full bg-emerald-500 w-0 transition-all duration-500"></div>
+        </div>
+        <div id="step2IndicatorWrap" class="flex items-center gap-2.5 opacity-60 transition-opacity">
+          <span id="step2IndicatorBadge" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-600 transition-colors">2</span>
+          <span id="step2IndicatorText" class="text-sm font-semibold text-slate-600">Graph the Function</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN TWO-COLUMN WORKSPACE                                           -->
+    <!-- =================================================================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: Step 1 & Step 2 Controls -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- STEP 1: Identify Transformations -->
+        <section id="step1Card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-serif text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="font-sans inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">1</span>
+              Identify Transformations
+            </h2>
+            <span id="step1DoneTag" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+              Correct
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-600 mb-4">
+            Describe how the parent function is shifted to obtain
+            <span id="step1EquationInline" class="font-semibold text-blue-700 math-font">f(x) = (x &minus; 2)<sup>2</sup> + 3</span>.
+          </p>
+
+          <!-- Horizontal Shift -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 mb-3.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Horizontal Shift
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="hDirSelect" class="block text-xs font-medium text-slate-600 mb-1">Direction</label>
+                <select id="hDirSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+                  <option value="none">None</option>
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+              <div>
+                <label for="hAmtSelect" class="block text-xs font-medium text-slate-600 mb-1">Units (0–6)</label>
+                <select id="hAmtSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+                  <option value="0">0 units</option>
+                  <option value="1">1 unit</option>
+                  <option value="2">2 units</option>
+                  <option value="3">3 units</option>
+                  <option value="4">4 units</option>
+                  <option value="5">5 units</option>
+                  <option value="6">6 units</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertical Shift -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 mb-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Vertical Shift
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="vDirSelect" class="block text-xs font-medium text-slate-600 mb-1">Direction</label>
+                <select id="vDirSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+                  <option value="none">None</option>
+                  <option value="up">Up</option>
+                  <option value="down">Down</option>
+                </select>
+              </div>
+              <div>
+                <label for="vAmtSelect" class="block text-xs font-medium text-slate-600 mb-1">Units (0–6)</label>
+                <select id="vAmtSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+                  <option value="0">0 units</option>
+                  <option value="1">1 unit</option>
+                  <option value="2">2 units</option>
+                  <option value="3">3 units</option>
+                  <option value="4">4 units</option>
+                  <option value="5">5 units</option>
+                  <option value="6">6 units</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="checkStep1Btn"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            Check Step 1
+          </button>
+
+          <div id="step1Feedback" class="hidden mt-4 rounded-xl p-4 text-sm leading-relaxed"></div>
+        </section>
+
+        <!-- STEP 2: Graph the Function -->
+        <section id="step2Card" class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-5 sm:p-6 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="font-serif text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span class="font-sans inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs font-bold">2</span>
+              Graph the Function
+            </h2>
+            <span id="step2DoneTag" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">
+              Solved
+            </span>
+          </div>
+
+          <p id="step2StatusNote" class="text-xs text-slate-500 mb-4">
+            Complete Step 1 first, or explore the parent functions on the coordinate plane right away.
+          </p>
+
+          <!-- Part A: 8 Non-Trigonometric Parent Functions -->
+          <div class="mb-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+              Part A: Choose Parent Function
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2">
+              <!-- 1. Quadratic -->
+              <button type="button" data-parent="quadratic" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M5 6 Q16 36 27 6" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Quadratic</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = x<sup>2</sup></span>
+              </button>
+
+              <!-- 2. Absolute Value -->
+              <button type="button" data-parent="absolute" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="4,8 16,24 28,8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Abs. Value</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = |x|</span>
+              </button>
+
+              <!-- 3. Cubic -->
+              <button type="button" data-parent="cubic" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 27 C12 27 12 16 16 16 C20 16 20 5 26 5" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Cubic</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = x<sup>3</sup></span>
+              </button>
+
+              <!-- 4. Square Root -->
+              <button type="button" data-parent="sqrt" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 24 Q10 10 27 8" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Square Root</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = &radic;x</span>
+              </button>
+
+              <!-- 5. Cube Root -->
+              <button type="button" data-parent="cbrt" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 22 C13 22 14 16 16 16 C18 16 19 10 28 10" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Cube Root</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = &#8731;x</span>
+              </button>
+
+              <!-- 6. Reciprocal -->
+              <button type="button" data-parent="reciprocal" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M18 4 Q18 14 28 14" stroke-linecap="round" />
+                  <path d="M4 18 Q14 18 14 28" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Reciprocal</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = 1/x</span>
+              </button>
+
+              <!-- 7. Exponential -->
+              <button type="button" data-parent="exponential" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 24 Q18 24 26 5" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Exponential</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = 2<sup>x</sup></span>
+              </button>
+
+              <!-- 8. Logarithmic -->
+              <button type="button" data-parent="logarithmic" class="parent-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-300 hover:bg-blue-50/40 transition cursor-pointer">
+                <svg class="w-7 h-7 text-slate-600 mb-1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M9 28 Q10 14 28 8" stroke-linecap="round" />
+                </svg>
+                <span class="text-[11px] font-semibold text-slate-500">Logarithmic</span>
+                <span class="text-xs font-bold text-slate-900 math-font">y = log<sub>2</sub>(x)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Part B: Shift Controls -->
+          <div class="mb-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Part B: Shift the Graph
+            </h3>
+            <p class="text-xs text-slate-500 mb-3">
+              Drag the <span class="font-semibold text-blue-600">anchor handle</span> on the coordinate plane or use the directional buttons below.
+            </p>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <!-- Directional Nudge Pad -->
+              <div class="grid grid-cols-3 gap-1.5 w-36">
+                <div></div>
+                <button id="shiftUpBtn" type="button" aria-label="Shift Up" class="h-10 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 hover:border-blue-300 active:scale-95 flex items-center justify-center text-slate-700 shadow-xs transition cursor-pointer">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+                </button>
+                <div></div>
+
+                <button id="shiftLeftBtn" type="button" aria-label="Shift Left" class="h-10 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 hover:border-blue-300 active:scale-95 flex items-center justify-center text-slate-700 shadow-xs transition cursor-pointer">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button id="resetGraphCenterBtn" type="button" title="Reset Shift to (0, 0)" class="h-10 rounded-lg bg-slate-200/80 hover:bg-slate-200 active:scale-95 flex items-center justify-center text-[11px] font-bold text-slate-700 transition cursor-pointer">
+                  0,0
+                </button>
+                <button id="shiftRightBtn" type="button" aria-label="Shift Right" class="h-10 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 hover:border-blue-300 active:scale-95 flex items-center justify-center text-slate-700 shadow-xs transition cursor-pointer">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </button>
+
+                <div></div>
+                <button id="shiftDownBtn" type="button" aria-label="Shift Down" class="h-10 rounded-lg bg-white border border-slate-300 hover:bg-blue-50 hover:border-blue-300 active:scale-95 flex items-center justify-center text-slate-700 shadow-xs transition cursor-pointer">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                <div></div>
+              </div>
+
+              <!-- Anchor Readout & Reset Graph -->
+              <div class="flex flex-col items-center sm:items-end gap-2">
+                <div class="bg-white border border-slate-200 rounded-xl px-4 py-2 text-center shadow-xs min-w-[136px]">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    Anchor Point
+                  </div>
+                  <div id="anchorReadout" class="text-lg font-bold text-blue-700 math-font">
+                    (0, 0)
+                  </div>
+                </div>
+                <button id="resetGraphBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline underline-offset-2 cursor-pointer">
+                  Reset Graph
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Check Graph & Next Problem Buttons -->
+          <div class="space-y-2.5">
+            <button
+              id="checkGraphBtn"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+            >
+              Check Graph
+            </button>
+
+            <button
+              id="nextProblemBtn"
+              type="button"
+              class="hidden w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Next Random Problem</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="step2Feedback" class="hidden mt-4 rounded-xl p-4 text-sm leading-relaxed"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Interactive Coordinate Plane -->
+      <div class="lg:col-span-7">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-serif text-lg font-bold text-slate-900">Coordinate Plane (&minus;10 to 10)</h2>
+              <p id="graphHintText" class="text-xs text-slate-500">
+                Select a parent function in Part A, then drag the anchor handle to shift the curve.
+              </p>
+            </div>
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-3.5 text-xs font-medium text-slate-600">
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block w-4 border-t-2 border-dashed border-slate-400"></span>
+                <span>Parent</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block w-4 border-t-2 border-dashed border-rose-400"></span>
+                <span>Asymptote</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block w-4 border-t-2 border-blue-600"></span>
+                <span>Your Graph</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Responsive Square Canvas Wrapper -->
+          <div id="canvasContainer" class="relative w-full aspect-square max-w-[640px] mx-auto rounded-xl overflow-hidden border border-slate-200 bg-white">
+            <canvas id="graphCanvas" class="block w-full h-full"></canvas>
+          </div>
+
+          <!-- Live Graphed Equation & (h, k) Shift Readout Below Canvas -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50 rounded-xl px-4 py-3 border border-slate-200/70">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Graph:</span>
+              <span id="liveEquationReadout" class="text-sm sm:text-base font-bold text-blue-700 math-font">
+                Select a parent function
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 math-font">
+              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">
+                Shift (h, k) = <span id="liveShiftReadout" class="text-blue-700 font-bold">(0, 0)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SUBMIT TO DR. SWICK CARD (Unlocked at 7+ Correct / Mastery)         -->
+    <!-- =================================================================== -->
+    <section id="submissionCard" class="hidden mt-8 bg-white rounded-2xl shadow-sm border-2 border-emerald-200 p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Homework Verification
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+            Submit to Dr. Swick
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            <strong>Step 1:</strong> Enter your name below &rarr; <strong>Step 2:</strong> Copy your Token &rarr; <strong>Step 3:</strong> Paste it into Dr. Swick&rsquo;s form and submit.
+          </p>
+        </div>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSc0W7fmAdq4aqdj7EnpHUwUtPaEytTZEi2zrik5QBsSMHIIvw/viewform"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0"
+        >
+          <span>Open Form in New Tab</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Student Name Input -->
+      <div class="mt-5 max-w-md">
+        <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+          Student Name (Attached to Token)
+        </label>
+        <input
+          id="studentNameInput"
+          type="text"
+          placeholder="Last, First (e.g., Smith, Alex)"
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-4 py-2.5 text-sm font-medium text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+        />
+      </div>
+
+      <!-- Live Summary Stat Badges -->
+      <div class="mt-4 flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
+          <span class="text-slate-500">Tier:</span>
+          <span id="statTierValue" class="font-bold text-emerald-700">Mastery</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 math-font">
+          <span class="text-slate-500">Solved / Attempted:</span>
+          <span id="statScoreValue" class="font-bold text-slate-900">0 / 0</span>
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 math-font">
+          <span class="text-slate-500">Time Elapsed:</span>
+          <span id="statTimeValue" class="font-bold text-slate-900">0m 00s</span>
+        </div>
+      </div>
+
+      <!-- Token Box (Upgrades from Mastery to Iridescent Unicorn at 15+) -->
+      <div id="tokenBoxWrapper" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5 transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="tokenTierBadge" class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold uppercase tracking-wider">
+              Mastery Token
+            </span>
+            <span id="tokenTierSubtext" class="text-xs font-semibold text-emerald-800">
+              7+ Correct Solutions
+            </span>
+          </div>
+          <button
+            id="copyTokenBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+          >
+            Copy Token
+          </button>
+        </div>
+        <textarea
+          id="gradeTokenOutput"
+          readonly
+          rows="3"
+          class="w-full rounded-lg border border-emerald-200 bg-white p-2.5 font-mono text-xs text-slate-700 break-all resize-none focus:outline-none"
+        ></textarea>
+
+        <!-- Collapsible Live Token Decoder Preview -->
+        <details id="tokenDecoderDetails" class="mt-3.5 rounded-lg border border-slate-200 bg-white/90 p-3 text-xs">
+          <summary class="cursor-pointer font-bold text-slate-700 hover:text-slate-900 select-none">
+            Verify / Decode Token (Preview)
+          </summary>
+          <div class="mt-3 space-y-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                Raw Decoded Payload (via atob)
+              </div>
+              <pre id="decodedRawPayload" class="rounded-lg bg-slate-900 text-emerald-300 p-2.5 font-mono text-[11px] overflow-x-auto whitespace-pre-wrap break-all"></pre>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Assignment</div>
+                <div id="decAssignment" class="font-semibold text-slate-800 mt-0.5"></div>
+              </div>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Student</div>
+                <div id="decStudent" class="font-semibold text-slate-800 mt-0.5"></div>
+              </div>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Score (Solved/Attempted)</div>
+                <div id="decScore" class="font-semibold text-slate-800 math-font mt-0.5"></div>
+              </div>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2">
+                <div class="text-[10px] font-bold uppercase text-slate-400">Time Elapsed</div>
+                <div id="decDuration" class="font-semibold text-slate-800 math-font mt-0.5"></div>
+              </div>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-slate-100 text-slate-600 uppercase text-[10px]">
+                  <tr>
+                    <th class="px-3 py-2 font-bold">Q#</th>
+                    <th class="px-3 py-2 font-bold">Status</th>
+                    <th class="px-3 py-2 font-bold">Attempts</th>
+                    <th class="px-3 py-2 font-bold">Problem Equation</th>
+                  </tr>
+                </thead>
+                <tbody id="decBreakdownBody" class="divide-y divide-slate-100 bg-white font-mono"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Embedded Google Form Insert -->
+      <div class="mt-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          Dr. Swick&rsquo;s Submission Form
+        </div>
+        <div class="w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSc0W7fmAdq4aqdj7EnpHUwUtPaEytTZEi2zrik5QBsSMHIIvw/viewform?embedded=true"
+            width="100%"
+            height="720"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            title="Dr. Swick Graph Transformation Submission Form"
+            class="block w-full"
+          >Loading&hellip;</iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- UNICORN CELEBRATION MODAL (15 Correct Solutions)                      -->
+  <!-- ===================================================================== -->
+  <div id="unicornModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="relative bg-white rounded-3xl shadow-2xl border-2 border-fuchsia-200 max-w-lg w-full p-6 sm:p-8 text-center overflow-hidden">
+      <!-- Rainbow top accent -->
+      <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-rose-400 via-amber-300 via-emerald-400 via-sky-400 to-fuchsia-500"></div>
+
+      <!-- Custom Colorful Illustrated SVG Unicorn with Sparkling Stars -->
+      <div class="relative mx-auto w-56 h-48 mb-4 flex items-center justify-center">
+        <svg viewBox="0 0 240 200" class="w-full h-full animate-float" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrated Unicorn">
+          <!-- Rainbow arc behind unicorn -->
+          <path d="M25 165 A95 95 0 0 1 215 165" stroke="#FDA4AF" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+          <path d="M35 165 A85 85 0 0 1 205 165" stroke="#FDE047" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+          <path d="M45 165 A75 75 0 0 1 195 165" stroke="#6EE7B7" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+          <path d="M55 165 A65 65 0 0 1 185 165" stroke="#93C5FD" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+          <path d="M65 165 A55 55 0 0 1 175 165" stroke="#E879F9" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+
+          <!-- Sparkling Stars -->
+          <g class="animate-twinkle" style="transform-origin: 36px 46px;">
+            <path d="M36 32 L39 43 L50 46 L39 49 L36 60 L33 49 L22 46 L33 43 Z" fill="#FACC15"/>
+          </g>
+          <g class="animate-twinkle" style="animation-delay: 0.5s; transform-origin: 204px 44px;">
+            <path d="M204 33 L206.5 41.5 L215 44 L206.5 46.5 L204 55 L201.5 46.5 L193 44 L201.5 41.5 Z" fill="#E879F9"/>
+          </g>
+          <g class="animate-twinkle" style="animation-delay: 1s; transform-origin: 186px 96px;">
+            <path d="M186 88 L188 94 L194 96 L188 98 L186 104 L184 98 L178 96 L184 94 Z" fill="#38BDF8"/>
+          </g>
+          <g class="animate-twinkle" style="animation-delay: 0.3s; transform-origin: 48px 104px;">
+            <path d="M48 97 L50 102 L55 104 L50 106 L48 111 L46 106 L41 104 L46 102 Z" fill="#34D399"/>
+          </g>
+
+          <!-- Flowing Rainbow Mane -->
+          <path d="M108 66 C82 72 72 104 82 134 C94 128 102 114 108 98 Z" fill="#F472B6"/>
+          <path d="M112 76 C88 86 80 116 92 142 C104 134 110 118 116 104 Z" fill="#A78BFA"/>
+          <path d="M116 90 C96 102 92 128 104 148 C116 138 122 124 124 112 Z" fill="#38BDF8"/>
+
+          <!-- Unicorn Neck & Chest -->
+          <path d="M98 175 C100 135 106 100 120 78 C134 62 152 68 158 84 C162 96 154 116 146 136 C142 150 144 164 148 175 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.5"/>
+
+          <!-- Unicorn Head & Snout -->
+          <path d="M118 76 C122 58 144 52 160 62 C172 70 184 80 186 92 C188 102 178 110 166 108 C154 106 144 102 136 106 C126 110 114 96 118 76 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.5"/>
+
+          <!-- Muzzle Blush & Smile -->
+          <ellipse cx="176" cy="95" rx="9" ry="7" fill="#FCE7F3"/>
+          <circle cx="178" cy="93" r="1.8" fill="#EC4899"/>
+          <path d="M164 102 Q170 106 175 102" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Golden Spiraled Horn -->
+          <path d="M148 58 L178 20 L160 66 Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="154" y1="50" x2="165" y2="54" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>
+          <line x1="162" y1="40" x2="170" y2="43" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Ear -->
+          <path d="M126 62 L118 36 L140 54 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M126 57 L122 43 L135 53 Z" fill="#FBCFE8"/>
+
+          <!-- Forelock -->
+          <path d="M134 56 C144 50 156 54 162 66 C152 66 144 68 138 74 C132 68 130 60 134 56 Z" fill="#F472B6"/>
+          <path d="M128 60 C138 56 148 62 150 72 C142 70 134 74 128 78 Z" fill="#FBBF24"/>
+
+          <!-- Happy Eye -->
+          <path d="M148 80 Q153 74 158 80" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="144" cy="88" r="4" fill="#FBCFE8" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-800 text-xs font-bold uppercase tracking-wider mb-3">
+        15 Correct Solutions Milestone
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-2">
+        We found a unicorn!
+      </h2>
+      <p class="text-sm sm:text-base text-slate-600 mb-6 leading-relaxed">
+        Incredible work! You have mastered <strong>15 graph transformation problems</strong> across non-trigonometric parent functions. That is truly rare!
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button
+          id="claimUnicornTokenBtn"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-amber-500 hover:opacity-95 text-white font-bold text-sm shadow-md active:scale-[0.98] transition cursor-pointer"
+        >
+          Claim Unicorn Token &amp; Submit
+        </button>
+        <button
+          id="closeUnicornModalBtn"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition cursor-pointer"
+        >
+          Keep Practicing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION SCRIPT                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONSTANTS & 8 NON-TRIGONOMETRIC PARENT FUNCTIONS
+      // =========================================================================
+      const GRID_MIN = -10;
+      const GRID_MAX = 10;
+      const SHIFT_MIN = -8;
+      const SHIFT_MAX = 8;
+
+      function formatInnerX(h) {
+        if (h > 0) return `x &minus; ${h}`;
+        if (h < 0) return `x + ${Math.abs(h)}`;
+        return 'x';
+      }
+
+      function formatVerticalK(k) {
+        if (k > 0) return ` + ${k}`;
+        if (k < 0) return ` &minus; ${Math.abs(k)}`;
+        return '';
+      }
+
+      function formatInnerXASCII(h) {
+        if (h > 0) return `x-${h}`;
+        if (h < 0) return `x+${Math.abs(h)}`;
+        return 'x';
+      }
+
+      function formatVerticalKASCII(k) {
+        if (k > 0) return `+${k}`;
+        if (k < 0) return `-${Math.abs(k)}`;
+        return '';
+      }
+
+      const PARENT_FUNCTIONS = {
+        quadratic: {
+          name: 'Quadratic',
+          baseFormula: 'y = x²',
+          baseAnchor: { x: 0, y: 0 },
+          evalU: (u) => u * u,
+          asymptotes: () => ({ v: null, h: null }),
+          keyOffsets: [-2, -1, 0, 1, 2],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            const core = h === 0 ? 'x<sup>2</sup>' : `(${inner})<sup>2</sup>`;
+            return `f(x) = ${core}${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => {
+            const inner = formatInnerXASCII(h);
+            const core = h === 0 ? 'x^2' : `(${inner})^2`;
+            return `${core}${formatVerticalKASCII(k)}`;
+          },
+        },
+        absolute: {
+          name: 'Absolute Value',
+          baseFormula: 'y = |x|',
+          baseAnchor: { x: 0, y: 0 },
+          evalU: (u) => Math.abs(u),
+          asymptotes: () => ({ v: null, h: null }),
+          keyOffsets: [-2, -1, 0, 1, 2],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            return `f(x) = |${inner}|${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => `|${formatInnerXASCII(h)}|${formatVerticalKASCII(k)}`,
+        },
+        cubic: {
+          name: 'Cubic',
+          baseFormula: 'y = x³',
+          baseAnchor: { x: 0, y: 0 },
+          evalU: (u) => u * u * u,
+          asymptotes: () => ({ v: null, h: null }),
+          keyOffsets: [-2, -1, 0, 1, 2],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            const core = h === 0 ? 'x<sup>3</sup>' : `(${inner})<sup>3</sup>`;
+            return `f(x) = ${core}${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => {
+            const inner = formatInnerXASCII(h);
+            const core = h === 0 ? 'x^3' : `(${inner})^3`;
+            return `${core}${formatVerticalKASCII(k)}`;
+          },
+        },
+        sqrt: {
+          name: 'Square Root',
+          baseFormula: 'y = √x',
+          baseAnchor: { x: 0, y: 0 },
+          evalU: (u) => (u >= 0 ? Math.sqrt(u) : NaN),
+          asymptotes: () => ({ v: null, h: null }),
+          keyOffsets: [0, 1, 4, 9],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            const core = h === 0 ? '&radic;x' : `&radic;(${inner})`;
+            return `f(x) = ${core}${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => `sqrt(${formatInnerXASCII(h)})${formatVerticalKASCII(k)}`,
+        },
+        cbrt: {
+          name: 'Cube Root',
+          baseFormula: 'y = ∛x',
+          baseAnchor: { x: 0, y: 0 },
+          evalU: (u) => Math.cbrt(u),
+          asymptotes: () => ({ v: null, h: null }),
+          keyOffsets: [-8, -1, 0, 1, 8],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            const core = h === 0 ? '&#8731;x' : `&#8731;(${inner})`;
+            return `f(x) = ${core}${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => `cbrt(${formatInnerXASCII(h)})${formatVerticalKASCII(k)}`,
+        },
+        reciprocal: {
+          name: 'Reciprocal',
+          baseFormula: 'y = 1/x',
+          baseAnchor: { x: 0, y: 0 },
+          evalU: (u) => (Math.abs(u) < 0.05 ? NaN : 1 / u),
+          asymptotes: (h, k) => ({ v: h, h: k }),
+          keyOffsets: [-1, 1],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            const frac = `<span class="math-frac"><span class="math-frac-num">1</span><span class="math-frac-den">${inner}</span></span>`;
+            return `f(x) = ${frac}${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => {
+            const inner = formatInnerXASCII(h);
+            const core = h === 0 ? '1/x' : `1/(${inner})`;
+            return `${core}${formatVerticalKASCII(k)}`;
+          },
+        },
+        exponential: {
+          name: 'Exponential',
+          baseFormula: 'y = 2ˣ',
+          baseAnchor: { x: 0, y: 1 },
+          evalU: (u) => Math.pow(2, u),
+          asymptotes: (h, k) => ({ v: null, h: k }),
+          keyOffsets: [0, 1, 2, 3],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            return `f(x) = 2<sup>${inner}</sup>${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => {
+            const inner = formatInnerXASCII(h);
+            const core = h === 0 ? '2^x' : `2^(${inner})`;
+            return `${core}${formatVerticalKASCII(k)}`;
+          },
+        },
+        logarithmic: {
+          name: 'Logarithmic',
+          baseFormula: 'y = log₂(x)',
+          baseAnchor: { x: 1, y: 0 },
+          evalU: (u) => (u > 0.02 ? Math.log2(u) : NaN),
+          asymptotes: (h, k) => ({ v: h, h: null }),
+          keyOffsets: [1, 2, 4, 8],
+          formatHTML: (h, k) => {
+            const inner = formatInnerX(h);
+            return `f(x) = log<sub>2</sub>(${inner})${formatVerticalK(k)}`;
+          },
+          formatASCII: (h, k) => `log2(${formatInnerXASCII(h)})${formatVerticalKASCII(k)}`,
+        },
+      };
+
+      const PARENT_KEYS = Object.keys(PARENT_FUNCTIONS);
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        problem: {
+          parent: 'quadratic',
+          h: 2,
+          k: 3,
+        },
+        sessionStartTime: Date.now(),
+        solvedCount: 0,
+        problemLog: [], // Array of { id, ascii, status: 'InProgress'|'Solved'|'Failed', attempts }
+        currentProblemEntry: null,
+        studentName: '',
+
+        masteryCelebrated: false,
+        unicornCelebrated: false,
+        problemAwarded: false,
+
+        step1Completed: false,
+        selectedParent: null,
+        shift: { h: 0, k: 0 },
+        graphVerified: false,
+
+        isDragging: false,
+        isHoveringAnchor: false,
+      };
+
+      function getCurrentAnchor() {
+        if (!state.selectedParent || !PARENT_FUNCTIONS[state.selectedParent]) {
+          return { x: state.shift.h, y: state.shift.k };
+        }
+        const base = PARENT_FUNCTIONS[state.selectedParent].baseAnchor;
+        return {
+          x: state.shift.h + base.x,
+          y: state.shift.k + base.y,
+        };
+      }
+
+      // =========================================================================
+      // 3. DOM REFERENCES (with defensive checks)
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+
+      const progressTrackerPanel = $('progressTrackerPanel');
+      const totalSolvedCount = $('totalSolvedCount');
+      const masteryBar = $('masteryBar');
+      const masteryLabel = $('masteryLabel');
+      const masteryBadge = $('masteryBadge');
+      const unicornBar = $('unicornBar');
+      const unicornLabel = $('unicornLabel');
+      const unicornBadge = $('unicornBadge');
+      const masteryBanner = $('masteryBanner');
+      const scrollToMasteryBtn = $('scrollToMasteryBtn');
+      const dismissMasteryBannerBtn = $('dismissMasteryBannerBtn');
+
+      const submissionCard = $('submissionCard');
+      const studentNameInput = $('studentNameInput');
+      const statTierValue = $('statTierValue');
+      const statScoreValue = $('statScoreValue');
+      const statTimeValue = $('statTimeValue');
+      const tokenBoxWrapper = $('tokenBoxWrapper');
+      const tokenTierBadge = $('tokenTierBadge');
+      const tokenTierSubtext = $('tokenTierSubtext');
+      const gradeTokenOutput = $('gradeTokenOutput');
+      const copyTokenBtn = $('copyTokenBtn');
+      const decodedRawPayload = $('decodedRawPayload');
+      const decAssignment = $('decAssignment');
+      const decStudent = $('decStudent');
+      const decScore = $('decScore');
+      const decDuration = $('decDuration');
+      const decBreakdownBody = $('decBreakdownBody');
+
+      const unicornModal = $('unicornModal');
+      const claimUnicornTokenBtn = $('claimUnicornTokenBtn');
+      const closeUnicornModalBtn = $('closeUnicornModalBtn');
+
+      const targetEquationDisplay = $('targetEquationDisplay');
+      const step1EquationInline = $('step1EquationInline');
+      const newRandomBtn = $('newRandomBtn');
+      const resetProblemBtn = $('resetProblemBtn');
+
+      const hDirSelect = $('hDirSelect');
+      const hAmtSelect = $('hAmtSelect');
+      const vDirSelect = $('vDirSelect');
+      const vAmtSelect = $('vAmtSelect');
+      const checkStep1Btn = $('checkStep1Btn');
+      const step1Feedback = $('step1Feedback');
+
+      const parentButtons = document.querySelectorAll('.parent-btn');
+      const shiftUpBtn = $('shiftUpBtn');
+      const shiftDownBtn = $('shiftDownBtn');
+      const shiftLeftBtn = $('shiftLeftBtn');
+      const shiftRightBtn = $('shiftRightBtn');
+      const resetGraphCenterBtn = $('resetGraphCenterBtn');
+      const resetGraphBtn = $('resetGraphBtn');
+      const anchorReadout = $('anchorReadout');
+      const checkGraphBtn = $('checkGraphBtn');
+      const nextProblemBtn = $('nextProblemBtn');
+      const step2Feedback = $('step2Feedback');
+
+      const graphHintText = $('graphHintText');
+      const liveEquationReadout = $('liveEquationReadout');
+      const liveShiftReadout = $('liveShiftReadout');
+      const canvasContainer = $('canvasContainer');
+      const canvas = $('graphCanvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+
+      // =========================================================================
+      // 4. PROGRESS TRACKING, CELEBRATIONS & TOKENS
+      // =========================================================================
+      function updateProgressBars() {
+        const count = state.solvedCount;
+        totalSolvedCount.textContent = String(count);
+
+        const masteryPct = Math.min(100, (count / 7) * 100);
+        const unicornPct = Math.min(100, (count / 15) * 100);
+
+        masteryBar.style.width = `${masteryPct}%`;
+        masteryLabel.textContent = `${Math.min(count, 7)} / 7`;
+
+        unicornBar.style.width = `${unicornPct}%`;
+        unicornLabel.textContent = `${Math.min(count, 15)} / 15`;
+
+        if (count >= 7) {
+          masteryBar.classList.remove('bg-blue-600');
+          masteryBar.classList.add('bg-emerald-500');
+          unicornBar.classList.remove('bg-violet-600');
+          unicornBar.classList.add('bg-emerald-500');
+          masteryBadge.classList.remove('hidden');
+        }
+        if (count >= 15) {
+          unicornBadge.classList.remove('hidden');
+        }
+      }
+
+      function triggerShake(el) {
+        if (!el) return;
+        el.classList.remove('animate-shake');
+        void el.offsetWidth;
+        el.classList.add('animate-shake');
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(1, Math.floor(ms / 1000));
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        return `${mins}m ${String(secs).padStart(2, '0')}s`;
+      }
+
+      function sanitizeAsciiField(str, fallback) {
+        const cleaned = (str || '')
+          .replace(/[|;:]/g, ' ')
+          .replace(/[^\x20-\x7E]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return cleaned || fallback;
+      }
+
+      function recordCurrentProblemAttempt() {
+        if (!state.currentProblemEntry) {
+          const def = PARENT_FUNCTIONS[state.problem.parent];
+          const qNum = state.problemLog.length + 1;
+          state.currentProblemEntry = {
+            id: `Q${qNum}`,
+            ascii: def.formatASCII(state.problem.h, state.problem.k),
+            status: 'InProgress',
+            attempts: 0,
+          };
+          state.problemLog.push(state.currentProblemEntry);
+        }
+        state.currentProblemEntry.attempts += 1;
+        if (state.solvedCount >= 7) {
+          updateSubmissionCard();
+        }
+      }
+
+      function getAttemptedCount() {
+        return state.problemLog.filter((item) => item.attempts > 0).length;
+      }
+
+      function encodeGradeToken() {
+        const assignmentTitle =
+          state.solvedCount >= 15
+            ? 'Graph Transformations (Unicorn)'
+            : 'Graph Transformations (Mastery)';
+        const studentName = sanitizeAsciiField(state.studentName, 'Unnamed Student');
+        const attemptedCount = Math.max(state.solvedCount, getAttemptedCount());
+        const scoreStr = `${state.solvedCount}/${attemptedCount}`;
+        const durationStr = formatDuration(Date.now() - state.sessionStartTime);
+        const breakdownStr = state.problemLog
+          .filter((item) => item.attempts > 0)
+          .map((item) => `${item.id}:${item.status}:${item.attempts}:${item.ascii}`)
+          .join(';');
+
+        const payload = `${assignmentTitle}|${studentName}|${scoreStr}|${durationStr}|${breakdownStr}`;
+        return `MATH-GRADE::${btoa(payload)}`;
+      }
+
+      function renderTokenDecoderPreview(token) {
+        try {
+          const b64 = token.split('MATH-GRADE::')[1] || '';
+          const decoded = atob(b64);
+          decodedRawPayload.textContent = decoded;
+
+          const parts = decoded.split('|');
+          decAssignment.textContent = parts[0] || '';
+          decStudent.textContent = parts[1] || '';
+          decScore.textContent = parts[2] || '';
+          decDuration.textContent = parts[3] || '';
+
+          const breakdown = parts[4] ? parts[4].split(';').filter(Boolean) : [];
+          decBreakdownBody.innerHTML = breakdown
+            .map((entry) => {
+              const [qId, status, attempts, ...eqParts] = entry.split(':');
+              const eq = eqParts.join(':');
+              const statusClass =
+                status === 'Solved'
+                  ? 'text-emerald-700 font-bold'
+                  : status === 'Failed'
+                    ? 'text-rose-600 font-bold'
+                    : 'text-amber-600 font-bold';
+              return `<tr>
+                <td class="px-3 py-1.5 font-semibold text-slate-800">${qId}</td>
+                <td class="px-3 py-1.5 ${statusClass}">${status}</td>
+                <td class="px-3 py-1.5 text-slate-700">${attempts}</td>
+                <td class="px-3 py-1.5 text-slate-900">${eq}</td>
+              </tr>`;
+            })
+            .join('');
+        } catch (err) {
+          decodedRawPayload.textContent = 'Unable to decode token.';
+        }
+      }
+
+      function updateSubmissionCard() {
+        if (state.solvedCount < 7) return;
+        submissionCard.classList.remove('hidden');
+
+        const token = encodeGradeToken();
+        gradeTokenOutput.value = token;
+
+        const attemptedCount = Math.max(state.solvedCount, getAttemptedCount());
+        statTierValue.textContent = state.solvedCount >= 15 ? 'Unicorn' : 'Mastery';
+        statTierValue.className =
+          state.solvedCount >= 15 ? 'font-bold text-fuchsia-700' : 'font-bold text-emerald-700';
+        statScoreValue.textContent = `${state.solvedCount} / ${attemptedCount}`;
+        statTimeValue.textContent = formatDuration(Date.now() - state.sessionStartTime);
+
+        renderTokenDecoderPreview(token);
+
+        if (state.solvedCount >= 15) {
+          // Upgrade to iridescent Unicorn Token style
+          tokenBoxWrapper.className =
+            'mt-4 rounded-xl border-2 border-fuchsia-300 bg-gradient-to-br from-fuchsia-50 via-violet-50 to-amber-50 p-4 sm:p-5 transition-all';
+          tokenTierBadge.className =
+            'px-2.5 py-1 rounded-full bg-gradient-to-r from-violet-600 via-fuchsia-600 to-amber-500 text-white text-[11px] font-bold uppercase tracking-wider shadow-xs';
+          tokenTierBadge.innerHTML = '&#10024; Unicorn Token';
+          tokenTierSubtext.className = 'text-xs font-semibold text-fuchsia-900';
+          tokenTierSubtext.textContent = '15+ Correct Solutions';
+          copyTokenBtn.className =
+            'inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 active:scale-95 text-white text-xs font-bold shadow-xs transition cursor-pointer';
+          gradeTokenOutput.className =
+            'w-full rounded-lg border border-fuchsia-200 bg-white/95 p-2.5 font-mono text-xs text-slate-700 break-all resize-none focus:outline-none';
+        }
+      }
+
+      function awardProgressIfEligible() {
+        if (state.problemAwarded) return;
+        state.problemAwarded = true;
+        state.solvedCount += 1;
+
+        if (state.currentProblemEntry) {
+          state.currentProblemEntry.status = 'Solved';
+        }
+
+        updateProgressBars();
+        updateSubmissionCard();
+
+        if (state.solvedCount === 7 && !state.masteryCelebrated) {
+          state.masteryCelebrated = true;
+          masteryBanner.classList.remove('hidden');
+          launchConfetti(false);
+        }
+
+        if (state.solvedCount === 15 && !state.unicornCelebrated) {
+          state.unicornCelebrated = true;
+          unicornModal.classList.remove('hidden');
+          unicornModal.classList.add('flex');
+          launchConfetti(true);
+        }
+      }
+
+      studentNameInput.addEventListener('input', () => {
+        state.studentName = studentNameInput.value;
+        updateSubmissionCard();
+      });
+
+      copyTokenBtn.addEventListener('click', () => {
+        // Refresh elapsed time & token right before copying
+        updateSubmissionCard();
+        gradeTokenOutput.focus();
+        gradeTokenOutput.select();
+        try {
+          document.execCommand('copy');
+          copyTokenBtn.textContent = 'Copied!';
+          setTimeout(() => {
+            copyTokenBtn.textContent = 'Copy Token';
+          }, 2000);
+        } catch (err) {
+          copyTokenBtn.textContent = 'Select & Copy';
+        }
+      });
+
+      scrollToMasteryBtn.addEventListener('click', () => {
+        submissionCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      dismissMasteryBannerBtn.addEventListener('click', () => {
+        masteryBanner.classList.add('hidden');
+      });
+
+      claimUnicornTokenBtn.addEventListener('click', () => {
+        unicornModal.classList.add('hidden');
+        unicornModal.classList.remove('flex');
+        submissionCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      closeUnicornModalBtn.addEventListener('click', () => {
+        unicornModal.classList.add('hidden');
+        unicornModal.classList.remove('flex');
+      });
+
+      // =========================================================================
+      // 5. CONFETTI ENGINE
+      // =========================================================================
+      const confettiCanvas = $('confettiCanvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      function launchConfetti(isRainbow) {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        confettiCanvas.classList.remove('hidden');
+
+        const colors = isRainbow
+          ? ['#F43F5E', '#FB923C', '#FACC15', '#34D399', '#38BDF8', '#A78BFA', '#F472B6']
+          : ['#10B981', '#34D399', '#6EE7B7', '#2563EB', '#FACC15'];
+
+        const count = isRainbow ? 160 : 95;
+        confettiParticles = [];
+        for (let i = 0; i < count; i++) {
+          confettiParticles.push({
+            x: Math.random() * confettiCanvas.width,
+            y: -20 - Math.random() * 200,
+            w: 6 + Math.random() * 6,
+            h: 8 + Math.random() * 8,
+            vx: (Math.random() - 0.5) * 4,
+            vy: 2.5 + Math.random() * 4.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            opacity: 1,
+          });
+        }
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = 0;
+
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.rot += p.vRot;
+          if (p.y > confettiCanvas.height - 60) {
+            p.opacity -= 0.03;
+          }
+          if (p.opacity > 0 && p.y < confettiCanvas.height + 30) {
+            alive++;
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.opacity);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate(p.rot);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            confettiCtx.restore();
+          }
+        }
+
+        if (alive > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCanvas.classList.add('hidden');
+          confettiAnimId = null;
+        }
+      }
+
+      // =========================================================================
+      // 6. UI HELPERS & SINGLE-LINE AUTO-FIT TARGET EQUATION
+      // =========================================================================
+      function fitEquationFontSize() {
+        if (!targetEquationDisplay) return;
+        let size = 34;
+        const minSize = 14;
+        targetEquationDisplay.style.fontSize = `${size}px`;
+        while (targetEquationDisplay.scrollWidth > targetEquationDisplay.clientWidth && size > minSize) {
+          size -= 1;
+          targetEquationDisplay.style.fontSize = `${size}px`;
+        }
+      }
+
+      function updateEquationUI() {
+        const def = PARENT_FUNCTIONS[state.problem.parent];
+        const eqHTML = def.formatHTML(state.problem.h, state.problem.k);
+        targetEquationDisplay.innerHTML = eqHTML;
+        step1EquationInline.innerHTML = eqHTML;
+        requestAnimationFrame(fitEquationFontSize);
+      }
+
+      function updateLiveGraphReadout() {
+        const a = getCurrentAnchor();
+        anchorReadout.textContent = `(${a.x}, ${a.y})`;
+        liveShiftReadout.textContent = `(${state.shift.h}, ${state.shift.k})`;
+
+        if (state.selectedParent && PARENT_FUNCTIONS[state.selectedParent]) {
+          const def = PARENT_FUNCTIONS[state.selectedParent];
+          liveEquationReadout.innerHTML = def.formatHTML(state.shift.h, state.shift.k);
+          liveEquationReadout.className = state.graphVerified
+            ? 'text-sm sm:text-base font-bold text-emerald-700 math-font'
+            : 'text-sm sm:text-base font-bold text-blue-700 math-font';
+        } else {
+          liveEquationReadout.textContent = 'Select a parent function';
+          liveEquationReadout.className = 'text-sm font-medium text-slate-400';
+        }
+      }
+
+      function updateStepUI() {
+        if (state.step1Completed) {
+          step1IndicatorBadge.className =
+            'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-500 text-white shadow-xs transition-colors';
+          step1IndicatorBadge.innerHTML = '&#10003;';
+          step1DoneTag.classList.remove('hidden');
+          stepConnectorBar.style.width = '100%';
+          step2IndicatorWrap.classList.remove('opacity-60');
+          step2Card.classList.remove('border-slate-200');
+          step2Card.classList.add('border-blue-300', 'ring-2', 'ring-blue-100');
+          step2StatusNote.textContent = 'Step 1 complete! Now select the matching parent function and shift it to match the target.';
+        } else {
+          step1IndicatorBadge.className =
+            'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-blue-600 text-white shadow-xs transition-colors';
+          step1IndicatorBadge.textContent = '1';
+          step1DoneTag.classList.add('hidden');
+          stepConnectorBar.style.width = '0%';
+          step2IndicatorWrap.classList.add('opacity-60');
+          step2Card.classList.remove('border-blue-300', 'ring-2', 'ring-blue-100');
+          step2Card.classList.add('border-slate-200');
+          step2StatusNote.textContent = 'Complete Step 1 first, or explore the parent functions on the coordinate plane right away.';
+        }
+
+        if (state.graphVerified) {
+          step2IndicatorBadge.className =
+            'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-emerald-500 text-white shadow-xs transition-colors';
+          step2IndicatorBadge.innerHTML = '&#10003;';
+          step2IndicatorText.className = 'text-sm font-semibold text-emerald-700';
+          step2DoneTag.classList.remove('hidden');
+          nextProblemBtn.classList.remove('hidden');
+          step2Card.classList.remove('border-blue-300', 'ring-blue-100');
+          step2Card.classList.add('border-emerald-300', 'ring-emerald-100');
+        } else {
+          step2IndicatorBadge.className = state.step1Completed
+            ? 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-blue-600 text-white shadow-xs transition-colors'
+            : 'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold bg-slate-200 text-slate-600 transition-colors';
+          step2IndicatorBadge.textContent = '2';
+          step2IndicatorText.className = state.step1Completed
+            ? 'text-sm font-semibold text-slate-900'
+            : 'text-sm font-semibold text-slate-600';
+          step2DoneTag.classList.add('hidden');
+          nextProblemBtn.classList.add('hidden');
+          step2Card.classList.remove('border-emerald-300', 'ring-emerald-100');
+        }
+      }
+
+      function updateParentButtonsUI() {
+        parentButtons.forEach((btn) => {
+          const active = btn.dataset.parent === state.selectedParent;
+          btn.classList.toggle('border-blue-600', active);
+          btn.classList.toggle('bg-blue-50', active);
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-blue-200', active);
+          btn.classList.toggle('border-slate-200', !active);
+          btn.classList.toggle('bg-white', !active);
+        });
+
+        if (!state.selectedParent) {
+          graphHintText.textContent = 'Select a parent function in Part A, then drag the anchor handle to shift the curve.';
+        } else {
+          graphHintText.textContent = 'Drag the anchor handle on the grid or use the directional buttons to shift the graph.';
+        }
+      }
+
+      function showFeedback(el, type, html) {
+        el.classList.remove(
+          'hidden',
+          'bg-emerald-50', 'border-emerald-200', 'text-emerald-900',
+          'bg-amber-50', 'border-amber-200', 'text-amber-900',
+          'bg-rose-50', 'border-rose-200', 'text-rose-900'
+        );
+        el.classList.add('border');
+        if (type === 'success') {
+          el.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        } else if (type === 'hint') {
+          el.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+        } else {
+          el.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        }
+        el.innerHTML = html;
+      }
+
+      // =========================================================================
+      // 7. STEP 1: IDENTIFY TRANSFORMATIONS
+      // =========================================================================
+      hDirSelect.addEventListener('change', () => {
+        if (hDirSelect.value === 'none') hAmtSelect.value = '0';
+        else if (hAmtSelect.value === '0') hAmtSelect.value = '1';
+      });
+      hAmtSelect.addEventListener('change', () => {
+        if (hAmtSelect.value === '0') hDirSelect.value = 'none';
+      });
+      vDirSelect.addEventListener('change', () => {
+        if (vDirSelect.value === 'none') vAmtSelect.value = '0';
+        else if (vAmtSelect.value === '0') vAmtSelect.value = '1';
+      });
+      vAmtSelect.addEventListener('change', () => {
+        if (vAmtSelect.value === '0') vDirSelect.value = 'none';
+      });
+
+      checkStep1Btn.addEventListener('click', () => {
+        recordCurrentProblemAttempt();
+        const { h, k } = state.problem;
+        const userHDir = hDirSelect.value;
+        const userHAmt = parseInt(hAmtSelect.value, 10);
+        const userVDir = vDirSelect.value;
+        const userVAmt = parseInt(vAmtSelect.value, 10);
+
+        const expHDir = h > 0 ? 'right' : h < 0 ? 'left' : 'none';
+        const expHAmt = Math.abs(h);
+        const expVDir = k > 0 ? 'up' : k < 0 ? 'down' : 'none';
+        const expVAmt = Math.abs(k);
+
+        const hOk = userHDir === expHDir && userHAmt === expHAmt;
+        const vOk = userVDir === expVDir && userVAmt === expVAmt;
+
+        if (hOk && vOk) {
+          state.step1Completed = true;
+          updateStepUI();
+
+          const hStr = expHDir === 'none' ? 'no horizontal shift' : `<strong>${expHDir} ${expHAmt} ${expHAmt === 1 ? 'unit' : 'units'}</strong>`;
+          const vStr = expVDir === 'none' ? 'no vertical shift' : `<strong>${expVDir} ${expVAmt} ${expVAmt === 1 ? 'unit' : 'units'}</strong>`;
+
+          showFeedback(
+            step1Feedback,
+            'success',
+            `<div class="font-bold text-emerald-800 mb-1">&#10003; Step 1 Complete!</div>
+             <div>The graph shifts ${hStr} and ${vStr}. Now complete <strong>Step 2</strong> below.</div>`
+          );
+          return;
+        }
+
+        triggerShake(progressTrackerPanel);
+        triggerShake(step1Feedback);
+        const hints = [];
+
+        if (!hOk) {
+          if (h > 0 && userHDir === 'left') {
+            hints.push(
+              `<strong>Horizontal Shift Sign:</strong> Subtracting inside the function (<span class="math-font">x &minus; ${h}</span>) shifts the graph to the <strong>Right</strong>, not Left.`
+            );
+          } else if (h < 0 && userHDir === 'right') {
+            hints.push(
+              `<strong>Horizontal Shift Sign:</strong> Adding inside the function (<span class="math-font">x + ${Math.abs(h)}</span>) shifts the graph to the <strong>Left</strong>, not Right.`
+            );
+          } else if (userHDir === expHDir && userHAmt !== expHAmt) {
+            hints.push(
+              `<strong>Horizontal Distance:</strong> Your direction (${userHDir}) is right, but double-check the number of units inside the function.`
+            );
+          } else {
+            hints.push(
+              `<strong>Horizontal Shift:</strong> Look inside the function at <span class="math-font">${formatInnerX(h)}</span> to determine the horizontal direction and units.`
+            );
+          }
+        }
+
+        if (!vOk) {
+          if (userVDir === expVDir && userVAmt !== expVAmt) {
+            hints.push(
+              `<strong>Vertical Distance:</strong> Your vertical direction (${userVDir}) is right, but re-check the constant added or subtracted outside the function.`
+            );
+          } else {
+            hints.push(
+              `<strong>Vertical Shift:</strong> Adding a constant outside the function shifts <strong>Up</strong>; subtracting shifts <strong>Down</strong>.`
+            );
+          }
+        }
+
+        showFeedback(
+          step1Feedback,
+          'hint',
+          `<div class="font-bold text-amber-900 mb-1">Not quite yet &mdash; try again!</div>
+           <ul class="list-disc pl-5 space-y-1">${hints.map((m) => `<li>${m}</li>`).join('')}</ul>`
+        );
+      });
+
+      // =========================================================================
+      // 8. STEP 2: GRAPH INTERACTION & CHECK
+      // =========================================================================
+      parentButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedParent = btn.dataset.parent;
+          state.graphVerified = false;
+          step2Feedback.classList.add('hidden');
+          updateParentButtonsUI();
+          updateLiveGraphReadout();
+          updateStepUI();
+          drawGraph();
+        });
+      });
+
+      function nudgeShift(dh, dk) {
+        if (!state.selectedParent) {
+          showFeedback(step2Feedback, 'hint', 'Choose a <strong>Parent Function</strong> in Part A first.');
+          return;
+        }
+        state.shift.h = Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, state.shift.h + dh));
+        state.shift.k = Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, state.shift.k + dk));
+        state.graphVerified = false;
+        updateLiveGraphReadout();
+        updateStepUI();
+        drawGraph();
+      }
+
+      shiftUpBtn.addEventListener('click', () => nudgeShift(0, 1));
+      shiftDownBtn.addEventListener('click', () => nudgeShift(0, -1));
+      shiftLeftBtn.addEventListener('click', () => nudgeShift(-1, 0));
+      shiftRightBtn.addEventListener('click', () => nudgeShift(1, 0));
+
+      function resetGraphShift() {
+        state.shift = { h: 0, k: 0 };
+        state.graphVerified = false;
+        step2Feedback.classList.add('hidden');
+        updateLiveGraphReadout();
+        updateStepUI();
+        drawGraph();
+      }
+
+      resetGraphCenterBtn.addEventListener('click', resetGraphShift);
+      resetGraphBtn.addEventListener('click', resetGraphShift);
+
+      checkGraphBtn.addEventListener('click', () => {
+        recordCurrentProblemAttempt();
+        if (!state.step1Completed) {
+          triggerShake(step2Feedback);
+          showFeedback(
+            step2Feedback,
+            'hint',
+            `<strong>Complete Step 1 first:</strong> Identify the horizontal and vertical shifts above and click <strong>Check Step 1</strong> before submitting your graph.`
+          );
+          return;
+        }
+
+        if (!state.selectedParent) {
+          triggerShake(progressTrackerPanel);
+          triggerShake(step2Feedback);
+          showFeedback(
+            step2Feedback,
+            'error',
+            `<strong>No progress added:</strong> Please choose a parent function in Part A first.`
+          );
+          return;
+        }
+
+        const { parent, h, k } = state.problem;
+        const parentOk = state.selectedParent === parent;
+        const hOk = state.shift.h === h;
+        const kOk = state.shift.k === k;
+
+        if (parentOk && hOk && kOk) {
+          state.graphVerified = true;
+          awardProgressIfEligible();
+          updateLiveGraphReadout();
+          updateStepUI();
+          drawGraph();
+
+          const def = PARENT_FUNCTIONS[parent];
+          const anchor = getCurrentAnchor();
+          showFeedback(
+            step2Feedback,
+            'success',
+            `<div class="font-bold text-emerald-800 text-base mb-1">&#10003; Correct! +1 Progress Added!</div>
+             <div>You accurately graphed <span class="font-bold math-font">${def.formatHTML(h, k)}</span> with anchor point at <strong>(${anchor.x}, ${anchor.y})</strong>. Exact key points are now labeled on the graph.</div>`
+          );
+          return;
+        }
+
+        triggerShake(progressTrackerPanel);
+        triggerShake(step2Feedback);
+        const issues = [];
+        if (!parentOk) {
+          const chosen = PARENT_FUNCTIONS[state.selectedParent];
+          issues.push(
+            `<strong>Parent Function:</strong> You selected ${chosen.name} (${chosen.baseFormula}). Look at the structure of the target equation and pick the matching parent function.`
+          );
+        }
+        if (!hOk) {
+          const dir = state.shift.h < h ? 'further right' : 'further left';
+          issues.push(
+            `<strong>Horizontal Shift:</strong> Your graph needs to be shifted ${dir}.`
+          );
+        }
+        if (!kOk) {
+          const dir = state.shift.k < k ? 'higher up' : 'lower down';
+          issues.push(
+            `<strong>Vertical Shift:</strong> Your graph needs to be shifted ${dir}.`
+          );
+        }
+
+        showFeedback(
+          step2Feedback,
+          'error',
+          `<div class="font-bold text-rose-900 mb-1">No progress added &mdash; try again!</div>
+           <ul class="list-disc pl-5 space-y-1">${issues.map((i) => `<li>${i}</li>`).join('')}</ul>`
+        );
+      });
+
+      // =========================================================================
+      // 9. PROBLEM ENGINE
+      // =========================================================================
+      function randomInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function loadProblem(parent, h, k) {
+        state.problem = { parent, h, k };
+        state.currentProblemEntry = null;
+        state.problemAwarded = false;
+        state.step1Completed = false;
+        state.selectedParent = null;
+        state.shift = { h: 0, k: 0 };
+        state.graphVerified = false;
+
+        hDirSelect.value = 'none';
+        hAmtSelect.value = '0';
+        vDirSelect.value = 'none';
+        vAmtSelect.value = '0';
+        step1Feedback.classList.add('hidden');
+        step2Feedback.classList.add('hidden');
+
+        updateEquationUI();
+        updateStepUI();
+        updateParentButtonsUI();
+        updateLiveGraphReadout();
+        drawGraph();
+      }
+
+      function generateRandomProblem() {
+        // If the student attempted the current problem without solving it, mark it Failed
+        if (
+          state.currentProblemEntry &&
+          state.currentProblemEntry.attempts > 0 &&
+          state.currentProblemEntry.status !== 'Solved'
+        ) {
+          state.currentProblemEntry.status = 'Failed';
+          if (state.solvedCount >= 7) {
+            updateSubmissionCard();
+          }
+        }
+
+        let nextParent = PARENT_KEYS[Math.floor(Math.random() * PARENT_KEYS.length)];
+        if (nextParent === state.problem.parent) {
+          const idx = PARENT_KEYS.indexOf(nextParent);
+          nextParent = PARENT_KEYS[(idx + 1 + Math.floor(Math.random() * (PARENT_KEYS.length - 1))) % PARENT_KEYS.length];
+        }
+        let nextH = 0;
+        let nextK = 0;
+        while (nextH === 0 && nextK === 0) {
+          nextH = randomInt(-5, 5);
+          nextK = randomInt(-5, 5);
+        }
+        loadProblem(nextParent, nextH, nextK);
+      }
+
+      newRandomBtn.addEventListener('click', generateRandomProblem);
+      nextProblemBtn.addEventListener('click', generateRandomProblem);
+
+      if (resetProblemBtn) {
+        resetProblemBtn.addEventListener('click', () => {
+          state.step1Completed = false;
+          state.selectedParent = null;
+          state.shift = { h: 0, k: 0 };
+          state.graphVerified = false;
+          hDirSelect.value = 'none';
+          hAmtSelect.value = '0';
+          vDirSelect.value = 'none';
+          vAmtSelect.value = '0';
+          step1Feedback.classList.add('hidden');
+          step2Feedback.classList.add('hidden');
+          updateStepUI();
+          updateParentButtonsUI();
+          updateLiveGraphReadout();
+          drawGraph();
+        });
+      }
+
+      function generateRandomProblem() {
+        let nextParent = PARENT_KEYS[Math.floor(Math.random() * PARENT_KEYS.length)];
+        if (nextParent === state.problem.parent) {
+          const idx = PARENT_KEYS.indexOf(nextParent);
+          nextParent = PARENT_KEYS[(idx + 1 + Math.floor(Math.random() * (PARENT_KEYS.length - 1))) % PARENT_KEYS.length];
+        }
+        let nextH = 0;
+        let nextK = 0;
+        while (nextH === 0 && nextK === 0) {
+          nextH = randomInt(-6, 6);
+          nextK = randomInt(-6, 6);
+        }
+        loadProblem(nextParent, nextH, nextK);
+      }
+
+      newRandomBtn.addEventListener('click', generateRandomProblem);
+      nextProblemBtn.addEventListener('click', generateRandomProblem);
+
+      // =========================================================================
+      // 10. HTML5 CANVAS COORDINATE PLANE (-10 to 10)
+      // =========================================================================
+      let canvasSize = 540;
+      const PADDING = 34;
+
+      function resizeCanvas() {
+        if (!canvas || !ctx || !canvasContainer) return;
+        const rect = canvasContainer.getBoundingClientRect();
+        const measured = Math.floor(rect.width);
+        canvasSize = measured > 100 ? measured : 540;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = canvasSize * dpr;
+        canvas.height = canvasSize * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawGraph();
+      }
+
+      function mathToPixel(x, y) {
+        const plotSize = canvasSize - PADDING * 2;
+        const px = PADDING + ((x - GRID_MIN) / (GRID_MAX - GRID_MIN)) * plotSize;
+        const py = PADDING + ((GRID_MAX - y) / (GRID_MAX - GRID_MIN)) * plotSize;
+        return { px, py };
+      }
+
+      function pixelToMath(px, py) {
+        const plotSize = canvasSize - PADDING * 2;
+        const x = GRID_MIN + ((px - PADDING) / plotSize) * (GRID_MAX - GRID_MIN);
+        const y = GRID_MAX - ((py - PADDING) / plotSize) * (GRID_MAX - GRID_MIN);
+        return { x, y };
+      }
+
+      function clipToPlotArea() {
+        const tl = mathToPixel(GRID_MIN, GRID_MAX);
+        const br = mathToPixel(GRID_MAX, GRID_MIN);
+        ctx.beginPath();
+        ctx.rect(tl.px, tl.py, br.px - tl.px, br.py - tl.py);
+        ctx.clip();
+      }
+
+      function drawArrowhead(x, y, angle) {
+        const len = 8;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-len, -4);
+        ctx.lineTo(-len, 4);
+        ctx.closePath();
+        ctx.fillStyle = '#334155';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawAsymptotes(type, h, k) {
+        const asym = PARENT_FUNCTIONS[type].asymptotes(h, k);
+        if (asym.v === null && asym.h === null) return;
+
+        ctx.save();
+        clipToPlotArea();
+        ctx.strokeStyle = '#f43f5e'; // rose-500
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+
+        if (asym.v !== null) {
+          const top = mathToPixel(asym.v, GRID_MAX);
+          const bot = mathToPixel(asym.v, GRID_MIN);
+          ctx.beginPath();
+          ctx.moveTo(top.px, top.py);
+          ctx.lineTo(bot.px, bot.py);
+          ctx.stroke();
+        }
+        if (asym.h !== null) {
+          const left = mathToPixel(GRID_MIN, asym.h);
+          const right = mathToPixel(GRID_MAX, asym.h);
+          ctx.beginPath();
+          ctx.moveTo(left.px, left.py);
+          ctx.lineTo(right.px, right.py);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawFunctionCurve(type, h, k, opts) {
+        const def = PARENT_FUNCTIONS[type];
+        ctx.save();
+        clipToPlotArea();
+        ctx.strokeStyle = opts.color;
+        ctx.lineWidth = opts.lineWidth;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (opts.dashed) ctx.setLineDash([6, 6]);
+
+        const steps = 600;
+        let drawing = false;
+        let prevY = null;
+
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const x = GRID_MIN + (i / steps) * (GRID_MAX - GRID_MIN);
+          const u = x - h;
+
+          // Cleanly split reciprocal across x = h
+          if (type === 'reciprocal' && Math.abs(u) < 0.05) {
+            drawing = false;
+            prevY = null;
+            continue;
+          }
+
+          const rawY = def.evalU(u);
+          if (Number.isNaN(rawY) || !Number.isFinite(rawY)) {
+            drawing = false;
+            prevY = null;
+            continue;
+          }
+
+          const y = rawY + k;
+          if (prevY !== null && Math.abs(y - prevY) > 15) {
+            drawing = false;
+          }
+          if (y < GRID_MIN - 25 || y > GRID_MAX + 25) {
+            drawing = false;
+            prevY = null;
+            continue;
+          }
+
+          const pt = mathToPixel(x, y);
+          if (!drawing) {
+            ctx.moveTo(pt.px, pt.py);
+            drawing = true;
+          } else {
+            ctx.lineTo(pt.px, pt.py);
+          }
+          prevY = y;
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawKeyPoints(type, h, k) {
+        const def = PARENT_FUNCTIONS[type];
+        let plotted = 0;
+
+        for (const u of def.keyOffsets) {
+          if (plotted >= 5) break;
+          const rawY = def.evalU(u);
+          if (Number.isNaN(rawY) || !Number.isFinite(rawY)) continue;
+
+          const x = h + u;
+          const y = Math.round((k + rawY) * 100) / 100;
+          if (x < GRID_MIN + 0.5 || x > GRID_MAX - 0.5 || y < GRID_MIN + 0.5 || y > GRID_MAX - 0.5) continue;
+
+          plotted++;
+          const pt = mathToPixel(x, y);
+
+          ctx.beginPath();
+          ctx.arc(pt.px, pt.py, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#059669';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+
+          const label = `(${x}, ${y})`;
+          ctx.font = '600 11px Inter, system-ui, sans-serif';
+          const tw = ctx.measureText(label).width;
+          const ox = u < 0 ? -(tw / 2 + 10) : tw / 2 + 10;
+          const oy = -14;
+          const lx = Math.max(PADDING + tw / 2 + 6, Math.min(canvasSize - PADDING - tw / 2 - 6, pt.px + ox));
+          const ly = Math.max(PADDING + 12, Math.min(canvasSize - PADDING - 12, pt.py + oy));
+
+          ctx.fillStyle = 'rgba(255,255,255,0.94)';
+          ctx.strokeStyle = '#a7f3d0';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(lx - (tw + 10) / 2, ly - 9, tw + 10, 18, 5);
+          } else {
+            ctx.rect(lx - (tw + 10) / 2, ly - 9, tw + 10, 18);
+          }
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#065f46';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, lx, ly);
+        }
+      }
+
+      function drawGraph() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvasSize, canvasSize);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvasSize, canvasSize);
+
+        // 1. Gridlines (-10 to 10)
+        for (let i = GRID_MIN; i <= GRID_MAX; i++) {
+          const isAxis = i === 0;
+          ctx.strokeStyle = isAxis ? '#334155' : i % 2 === 0 ? '#e2e8f0' : '#f1f5f9';
+          ctx.lineWidth = isAxis ? 2 : 1;
+
+          const vTop = mathToPixel(i, GRID_MAX);
+          const vBot = mathToPixel(i, GRID_MIN);
+          ctx.beginPath();
+          ctx.moveTo(vTop.px, vTop.py);
+          ctx.lineTo(vBot.px, vBot.py);
+          ctx.stroke();
+
+          const hLeft = mathToPixel(GRID_MIN, i);
+          const hRight = mathToPixel(GRID_MAX, i);
+          ctx.beginPath();
+          ctx.moveTo(hLeft.px, hLeft.py);
+          ctx.lineTo(hRight.px, hRight.py);
+          ctx.stroke();
+        }
+
+        // 2. Axis Arrowheads & Labels
+        const origin = mathToPixel(0, 0);
+        const xEnd = mathToPixel(GRID_MAX, 0);
+        const xStart = mathToPixel(GRID_MIN, 0);
+        const yEnd = mathToPixel(0, GRID_MAX);
+        const yStart = mathToPixel(0, GRID_MIN);
+
+        drawArrowhead(xEnd.px, xEnd.py, 0);
+        drawArrowhead(xStart.px, xStart.py, Math.PI);
+        drawArrowhead(yEnd.px, yEnd.py, -Math.PI / 2);
+        drawArrowhead(yStart.px, yStart.py, Math.PI / 2);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '500 10.5px Inter, system-ui, sans-serif';
+
+        for (let i = GRID_MIN; i <= GRID_MAX; i += 2) {
+          if (i === 0) continue;
+          const xPos = mathToPixel(i, 0);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(String(i), xPos.px, origin.py + 5);
+
+          const yPos = mathToPixel(0, i);
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(i), origin.px - 6, yPos.py);
+        }
+
+        ctx.fillStyle = '#475569';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'top';
+        ctx.fillText('0', origin.px - 5, origin.py + 5);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 13px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('x', xEnd.px + 8, xEnd.py);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('y', yEnd.px, yEnd.py - 8);
+
+        // 3. Curves, Asymptotes, Key Points & Draggable Anchor
+        if (state.selectedParent && PARENT_FUNCTIONS[state.selectedParent]) {
+          const { h, k } = state.shift;
+
+          // Subtle dashed gray reference parent curve at (0, 0)
+          drawFunctionCurve(state.selectedParent, 0, 0, {
+            color: '#94a3b8',
+            lineWidth: 2,
+            dashed: true,
+          });
+
+          // Asymptotes for reciprocal, exponential, logarithmic
+          drawAsymptotes(state.selectedParent, h, k);
+
+          // Student's shifted curve (bold royal blue, emerald when verified)
+          drawFunctionCurve(state.selectedParent, h, k, {
+            color: state.graphVerified ? '#059669' : '#2563eb',
+            lineWidth: 3.2,
+            dashed: false,
+          });
+
+          // Exact integer key points when verified
+          if (state.graphVerified) {
+            drawKeyPoints(state.selectedParent, h, k);
+          }
+
+          // Draggable anchor handle
+          const anchor = getCurrentAnchor();
+          const aPx = mathToPixel(anchor.x, anchor.y);
+
+          if (state.isHoveringAnchor || state.isDragging) {
+            ctx.beginPath();
+            ctx.arc(aPx.px, aPx.py, 16, 0, Math.PI * 2);
+            ctx.fillStyle = state.graphVerified
+              ? 'rgba(5, 150, 105, 0.22)'
+              : 'rgba(37, 99, 235, 0.22)';
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(aPx.px, aPx.py, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = state.graphVerified ? '#059669' : '#2563eb';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+        }
+      }
+
+      // =========================================================================
+      // 11. POINTER / MOUSE / TOUCH DRAG INTERACTIONS (24px Hit Radius)
+      // =========================================================================
+      function getPointerPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          px: evt.clientX - rect.left,
+          py: evt.clientY - rect.top,
+        };
+      }
+
+      function isNearAnchor(px, py) {
+        if (!state.selectedParent) return false;
+        const anchor = getCurrentAnchor();
+        const aPx = mathToPixel(anchor.x, anchor.y);
+        return Math.hypot(px - aPx.px, py - aPx.py) <= 24;
+      }
+
+      canvas.addEventListener('pointerdown', (evt) => {
+        if (!state.selectedParent) return;
+        const { px, py } = getPointerPos(evt);
+        if (isNearAnchor(px, py)) {
+          state.isDragging = true;
+          canvas.style.cursor = 'grabbing';
+          if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(evt.pointerId); } catch (_) {}
+          }
+          evt.preventDefault();
+          drawGraph();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (evt) => {
+        if (!state.selectedParent) return;
+        const { px, py } = getPointerPos(evt);
+
+        if (state.isDragging) {
+          evt.preventDefault();
+          const mathPos = pixelToMath(px, py);
+          const base = PARENT_FUNCTIONS[state.selectedParent].baseAnchor;
+          const gx = Math.round(mathPos.x);
+          const gy = Math.round(mathPos.y);
+          const snappedH = Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, gx - base.x));
+          const snappedK = Math.max(SHIFT_MIN, Math.min(SHIFT_MAX, gy - base.y));
+
+          if (snappedH !== state.shift.h || snappedK !== state.shift.k) {
+            state.shift.h = snappedH;
+            state.shift.k = snappedK;
+            state.graphVerified = false;
+            updateLiveGraphReadout();
+            updateStepUI();
+            drawGraph();
+          }
+        } else {
+          const hovering = isNearAnchor(px, py);
+          if (hovering !== state.isHoveringAnchor) {
+            state.isHoveringAnchor = hovering;
+            canvas.style.cursor = hovering ? 'grab' : 'default';
+            drawGraph();
+          }
+        }
+      });
+
+      function endDrag() {
+        if (state.isDragging) {
+          state.isDragging = false;
+          canvas.style.cursor = state.isHoveringAnchor ? 'grab' : 'default';
+          drawGraph();
+        }
+      }
+
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('mouseleave', () => {
+        if (!state.isDragging && state.isHoveringAnchor) {
+          state.isHoveringAnchor = false;
+          canvas.style.cursor = 'default';
+          drawGraph();
+        }
+      });
+
+      // =========================================================================
+      // 12. INITIALIZATION
+      // =========================================================================
+      if (typeof ResizeObserver !== 'undefined' && canvasContainer) {
+        const ro = new ResizeObserver(() => resizeCanvas());
+        ro.observe(canvasContainer);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        fitEquationFontSize();
+      });
+
+      updateProgressBars();
+      loadProblem('quadratic', 2, 3); // Default: f(x) = (x - 2)^2 + 3
+      resizeCanvas();
+      fitEquationFontSize();
+    });
+  </script>
+</body>
+</html>
